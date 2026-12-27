@@ -3,8 +3,8 @@ import Eyebrow from "../ui/Eyebrow.astro";
 
 const frames = [1, 2, 3, 4, 5, 6, 7, 8].map((number) => `/about/peter/peter-0${number}`);
 const srcset = (base: string) => `${base}-480.webp 480w, ${base}-800.webp 800w, ${base}-1200.webp 1200w, ${base}-1600.webp 1600w`;
-// The opening view is a 40rem frame zoomed in 1.5×, so the images are requested for that size.
-const sizes = "(min-width: 42.5rem) 60rem, 150vw";
+// The frame is laid out at the size of the larger slot, so every image is requested for that size.
+const sizes = "(min-width: 64.5rem) 35.25rem, (min-width: 30rem) 27.5rem, 100vw";
 
 const stats = [
   { value: "7 év", label: "tapasztalat weboldalak készítésében" },
@@ -25,24 +25,22 @@ const stats = [
           data-portrait-frame
           class="absolute top-0 left-0 z-10 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px] bg-photo-backdrop"
         >
-          <div data-portrait-zoom class="relative size-full origin-[40%_0]">
-            {
-              frames.map((base, index) => (
-                <img
-                  src={`${base}-800.webp`}
-                  srcset={srcset(base)}
-                  sizes={sizes}
-                  width="1200"
-                  height="1500"
-                  alt=""
-                  aria-hidden="true"
-                  loading="eager"
-                  fetchpriority={index === 0 ? "high" : "low"}
-                  class:list={["absolute inset-0 size-full object-cover", { "opacity-0": index > 0 }]}
-                />
-              ))
-            }
-          </div>
+          {
+            frames.map((base, index) => (
+              <img
+                src={`${base}-800.webp`}
+                srcset={srcset(base)}
+                sizes={sizes}
+                width="1200"
+                height="1500"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                fetchpriority={index === 0 ? "high" : "low"}
+                class:list={["absolute inset-0 size-full object-cover", { "opacity-0": index > 0 }]}
+              />
+            ))
+          }
         </div>
       </div>
     </div>
@@ -93,13 +91,6 @@ const stats = [
     [data-portrait-static],
     [data-portrait-text] {
       opacity: 0;
-    }
-    /* The opening view: a larger frame, zoomed in on the face. The script eases both down on scroll. */
-    [data-portrait-start] {
-      max-width: 40rem;
-    }
-    [data-portrait-zoom] {
-      transform: scale(1.5);
     }
   }
 </style>
