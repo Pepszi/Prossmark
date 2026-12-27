@@ -1,0 +1,161 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/ui/Button.astro";
+import Dot from "../../components/ui/Dot.astro";
+import Eyebrow from "../../components/ui/Eyebrow.astro";
+import PricingCard from "../../components/ui/PricingCard.astro";
+import ProcessStep from "../../components/ui/ProcessStep.astro";
+import ProjectCard from "../../components/ui/ProjectCard.astro";
+import SectionHeading from "../../components/ui/SectionHeading.astro";
+import Term from "../../components/ui/Term.astro";
+import TextLink from "../../components/ui/TextLink.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Logo from "../../components/layout/Logo.astro";
+import WhyUs from "../../components/sections/WhyUs.astro";
+import References from "../../components/sections/References.astro";
+import Faq from "../../components/sections/Faq.astro";
+import CallToAction from "../../components/sections/CallToAction.astro";
+import { plans } from "../../data/pricing";
+import { projects } from "../../data/projects";
+
+const baseColors = ["teal-900", "teal-700", "teal-200", "gray-50", "white", "pink-500"];
+const semanticColors = [
+  "background",
+  "surface-raised",
+  "overlay",
+  "text",
+  "text-muted",
+  "logo",
+  "accent",
+  "border",
+  "border-strong",
+  "tint",
+  "button-highlight",
+  "button-shade",
+  "icon-surface",
+  "icon",
+];
+const groups = [
+  { name: "Semantic colors", colors: semanticColors, inverse: false },
+  { name: "Semantic colors (inverse band)", colors: semanticColors, inverse: true },
+  { name: "Base colors", colors: baseColors, inverse: false },
+];
+---
+
+<Base title="Style guide" noindex bare>
+  <main lang="en">
+    <div class="container-page py-12">
+      <h1 class="text-[2rem] font-extrabold">Style guide</h1>
+    </div>
+    {
+      groups.map((group) => (
+        <section class:list={["py-8", { "theme-inverse": group.inverse }]}>
+          <div class="container-page">
+            <h2 class="mb-4 text-[1.3125rem] font-semibold">{group.name}</h2>
+            <ul class="grid grid-cols-6 gap-4 max-lg:grid-cols-4 max-sm:grid-cols-2">
+              {group.colors.map((color) => (
+                <li class="text-[0.875rem]">
+                  <div class="h-20 rounded-[4px] border border-border" style={`background: var(--color-${color})`} />
+                  <code>{color}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Button</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Button href="#">Primary</Button>
+        <Button href="#" dot>Primary with dot</Button>
+        <Button href="#" variant="secondary">Secondary</Button>
+        <Button href="#" variant="secondary" dot>Secondary with dot</Button>
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Text link</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <TextLink href="#">Részletes összehasonlítás</TextLink>
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Dot</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Dot />
+        <Dot class="size-2.5" />
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Eyebrow</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Eyebrow>With dot</Eyebrow>
+        <Eyebrow dot={false} class="text-text-muted">Muted, without dot</Eyebrow>
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Section heading</h2>
+      <SectionHeading eyebrow="Eyebrow">
+        <Fragment slot="title"><strong>Bold lead,</strong> light rest</Fragment>
+        Supporting text.
+        <TextLink slot="action" href="#">Action</TextLink>
+      </SectionHeading>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Term</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Term term="alap SEO" definition="Keresőbarát címek és leírások." />
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Pricing card</h2>
+      <div class="grid grid-cols-3 gap-4 max-lg:grid-cols-1">
+        {plans.map((plan) => <PricingCard plan={plan} />)}
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-4 max-lg:grid-cols-1">
+        {plans.map((plan) => <PricingCard plan={plan} detailed />)}
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Process step</h2>
+      <ol class="max-w-[18rem]"><ProcessStep number="01" title="Kapcsolatfelvétel">Kitöltöd az űrlapot.</ProcessStep></ol>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Project card</h2>
+      <div class="max-w-[35rem]"><ProjectCard {...projects[0]} /></div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Logo</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Logo class="text-[1.875rem]" />
+        <Logo class="text-[2.75rem]" />
+      </div>
+    </section>
+
+    <h2 class="heading-card container-page border-t border-border py-8">Header</h2>
+    <div><Header /></div>
+    <h2 class="heading-card container-page border-t border-border py-8">Footer</h2>
+    <Footer />
+    <h2 class="heading-card container-page border-t border-border py-8">WhyUs</h2>
+    <WhyUs />
+    <h2 class="heading-card container-page border-t border-border py-8">References</h2>
+    <References />
+    <h2 class="heading-card container-page border-t border-border py-8">Faq</h2>
+    <Faq />
+    <h2 class="heading-card container-page border-t border-border py-8">CallToAction</h2>
+    <CallToAction text="Supporting text.">
+      <Fragment slot="title"><strong>Bold lead,</strong> light rest</Fragment>
+    </CallToAction>
+  </main>
+</Base>

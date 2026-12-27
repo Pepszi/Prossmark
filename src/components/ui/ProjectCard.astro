@@ -1,0 +1,27 @@
+---
+import TextLink from "./TextLink.astro";
+
+interface Props {
+  name: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+const { name, description, image, imageAlt, href } = Astro.props;
+---
+
+<article class="flex flex-col items-start gap-3">
+  <img
+    src={image}
+    alt={imageAlt}
+    width="1280"
+    height="800"
+    loading="lazy"
+    class="mb-3 aspect-[16/10] w-full rounded-[4px] border border-border object-cover object-top"
+  />
+  <h3 class="heading-card text-[1.625rem]">{name}</h3>
+  <p class="text-pretty text-text-muted">{description}</p>
+  <TextLink href={href} class="mt-auto">Oldal megtekintése</TextLink>
+</article>

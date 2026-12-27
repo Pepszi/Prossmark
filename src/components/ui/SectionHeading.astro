@@ -1,0 +1,17 @@
+---
+import Eyebrow from "./Eyebrow.astro";
+
+interface Props {
+  eyebrow: string;
+  class?: string;
+}
+
+const { eyebrow, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-col items-start gap-5", className]}>
+  <Eyebrow>{eyebrow}</Eyebrow>
+  <h2 class="heading-section"><slot name="title" /></h2>
+  {Astro.slots.has("default") && <p class="text-pretty text-text-muted"><slot /></p>}
+  <slot name="action" />
+</div>

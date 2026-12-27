@@ -1,0 +1,91 @@
+---
+import type { Plan } from "../../data/pricing";
+import Button from "./Button.astro";
+import Dot from "./Dot.astro";
+import Eyebrow from "./Eyebrow.astro";
+import FeatureText from "./FeatureText.astro";
+
+interface Props {
+  plan: Plan;
+  /** Pricing page version: subtitle, setup fee, full feature list and buyout terms. */
+  detailed?: boolean;
+}
+
+const { plan, detailed = false } = Astro.props;
+const Heading = detailed ? "h2" : "h3";
+const features = detailed ? plan.fullFeatures : plan.features;
+const buyout = (month: number, deducted: string) =>
+  `Ha a ${month}. hónap után vásárolod ki, ${deducted} levonjuk a listaárból. 24 hónap után 0\u00a0Ft-ért a tiéd.`;
+// An ancestor with data-mode="flex" switches the card to the terms without a commitment.
+const loyalOnly = "in-data-[mode=flex]:hidden";
+const flexOnly = "hidden in-data-[mode=flex]:inline";
+---
+
+<article
+  class:list={[
+    "flex flex-col gap-6 rounded-[4px] border border-border-strong p-8 max-xl:p-5 max-lg:p-8 max-sm:p-6",
+    { "theme-inverse": plan.featured },
+  ]}
+>
+  <div class:list={["flex justify-between gap-3", detailed ? "items-start" : "min-h-[2.125rem] items-center"]}>
+    <div>
+      <Heading class="heading-card leading-[2.125rem] font-extrabold tracking-[0.02em]">{plan.name}</Heading>
+      {detailed && <p class="text-text-muted">{plan.subtitle}</p>}
+    </div>
+    {
+      plan.featured && (
+        <span class="flex flex-none items-center gap-1.5 rounded-[4px] border border-border-strong py-[0.4375rem] pr-[0.8125rem] pl-[0.6875rem] text-[0.8125rem] leading-[1.125rem] font-semibold max-xl:pr-2 max-xl:pl-1.5 max-xl:text-[0.75rem] shadow-[inset_0_-2px_0_var(--color-button-shade)]">
+          <Dot />
+          Legnépszerűbb
+        </span>
+      )
+    }
+  </div>
+  <div class="flex flex-col items-start gap-4">
+    <p class="text-[1rem]">
+      <span class="mr-1.5 text-[3rem] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap max-xl:text-[2.5rem] max-lg:text-[3rem] max-sm:text-[2.5rem]">{plan.price}</span>
+      <span class="whitespace-nowrap max-xl:mt-1 max-xl:block max-lg:mt-0 max-lg:inline">/ hó + ÁFA</span>
+    </p>
+    {
+      detailed && (
+        <p class="rounded-[4px] bg-tint px-3 py-[0.4375rem] text-[0.875rem] leading-5 font-semibold">
+          <span class={loyalOnly}>0 Ft indulási díj (12 hó hűség)</span>
+          <span class={flexOnly}>{plan.setupFee} + ÁFA egyszeri indulási díj</span>
+        </p>
+      )
+    }
+  </div>
+  <div class="flex grow flex-col gap-3.5 border-t border-border pt-6">
+    {plan.includes && <p class="font-semibold">{plan.includes}</p>}
+    <ul class="flex flex-col gap-3.5">
+      {
+        features.map((parts) => (
+          <li class="flex gap-3">
+            <Dot class="mt-2.5 size-[0.4375rem]" />
+            <span><FeatureText parts={parts} /></span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {
+    detailed && (
+      <div class="flex flex-col gap-1.5 border-t border-border pt-6">
+        <Eyebrow dot={false} class="mb-1 text-text-muted">Kivásárlás</Eyebrow>
+        <p class="font-semibold">Listaár: {plan.listPrice} + ÁFA</p>
+        <p class="text-[0.9375rem] text-pretty text-text-muted">
+          <span class={loyalOnly}>{buyout(6, "az addig befizetett havidíjak felét")}</span>
+          <span class={flexOnly}>{buyout(12, "az indulási díjat és az addig befizetett havidíjak felét")}</span>
+        </p>
+      </div>
+    )
+  }
+  <Button
+    href="/kapcsolat"
+    variant={plan.featured ? "primary" : "secondary"}
+    dot={plan.featured}
+    aria-label={`${plan.name} csomagot választom`}
+  >
+    Ezt választom
+  </Button>
+</article>

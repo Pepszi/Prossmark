@@ -1,0 +1,15 @@
+---
+import Dot from "./Dot.astro";
+
+interface Props {
+  dot?: boolean;
+  class?: string;
+}
+
+const { dot = true, class: className } = Astro.props;
+---
+
+<p class:list={["flex items-center gap-2 text-[0.8125rem] leading-[1.4] font-semibold tracking-[0.12em] uppercase", className]}>
+  {dot && <Dot />}
+  <slot />
+</p>

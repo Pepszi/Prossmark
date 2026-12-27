@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a">;
+
+const { class: className, ...attributes } = Astro.props;
+---
+
+<a class:list={["py-3 text-[1rem] font-semibold", className]} {...attributes}><span class="link-underline"><slot /></span></a>

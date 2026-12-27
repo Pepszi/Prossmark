@@ -1,0 +1,9 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "size-[0.4375rem]" } = Astro.props;
+---
+
+<span aria-hidden="true" class:list={["block flex-none rounded-full bg-accent", className]}></span>

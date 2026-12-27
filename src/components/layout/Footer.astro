@@ -1,0 +1,38 @@
+---
+import { contact, footerLinks, legalLinks } from "../../data/navigation";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+const link = "[--underline-rest:transparent]";
+const columns = [
+  { title: "Oldalak", links: footerLinks },
+  { title: "Jogi információk", links: legalLinks },
+];
+---
+
+<footer>
+  <div class="container-page flex flex-col gap-16 pt-20 pb-8">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16.25rem),1fr))] gap-10">
+      <div class="flex flex-col items-start justify-between gap-6">
+        <Logo class="text-[2.75rem] leading-none" />
+        <p class="text-[1.3125rem] leading-normal font-semibold tracking-[-0.02em]">
+          <a href={`mailto:${contact.email}`} class={link}><span class="link-underline">{contact.email}</span></a><br />
+          <a href={contact.phoneHref} class={link}><span class="link-underline">{contact.phone}</span></a>
+        </p>
+      </div>
+      {
+        columns.map(({ title, links }) => (
+          <div class="flex flex-col items-start gap-3 text-[1rem] leading-normal">
+            <Eyebrow dot={false} class="mb-2 text-text-muted">{title}</Eyebrow>
+            {links.map(({ label, href }) => <a href={href} class={link}><span class="link-underline">{label}</span></a>)}
+          </div>
+        ))
+      }
+    </div>
+    <div class="flex flex-wrap justify-between gap-6 border-t border-border pt-6 text-[0.875rem] leading-normal">
+      <p>© {year} Prossmark. Minden jog fenntartva.</p>
+      <a href="#" class="[--underline-color:currentColor]"><span class="link-underline">Sütibeállítások</span></a>
+    </div>
+  </div>
+</footer>

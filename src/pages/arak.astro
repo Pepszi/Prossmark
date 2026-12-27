@@ -1,0 +1,209 @@
+---
+import Base from "../layouts/Base.astro";
+import CallToAction from "../components/sections/CallToAction.astro";
+import Faq from "../components/sections/Faq.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import FeatureText from "../components/ui/FeatureText.astro";
+import PricingCard from "../components/ui/PricingCard.astro";
+import TextLink from "../components/ui/TextLink.astro";
+import { term } from "../data/glossary";
+import { plans, type FeaturePart } from "../data/pricing";
+
+const modes = [
+  { id: "loyal", label: "12 hónap hűségidővel · 0 Ft indulás" },
+  { id: "flex", label: "Hűségidő nélkül · egyszeri indulási díjjal" },
+];
+
+// A cell is plain content, or a check mark with an optional note.
+type Cell = string | FeaturePart[] | { check: true; note?: string };
+
+const check: Cell = { check: true };
+const deduction = "a befizetett havidíjak fele, a\u00a06.\u00a0hónap után (hűség nélkül a\u00a012.\u00a0után, plusz a teljes indulási díj)";
+const measurement: FeaturePart[] = ["Analitika, ", term("searchConsole", "Search Console")];
+
+const rows: { label: FeaturePart[]; cells: Cell[] }[] = [
+  { label: ["Havidíj"], cells: plans.map((plan) => `${plan.price} + ÁFA`) },
+  { label: ["Indulási díj 12 hónap hűséggel"], cells: plans.map(() => "0 Ft") },
+  { label: ["Indulási díj hűségidő nélkül"], cells: plans.map((plan) => `${plan.setupFee} + ÁFA`) },
+  { label: [term("staticPage", "Statikus oldalak")], cells: ["max. 3", "max. 7", "korlátlan (induláskor max. 12)"] },
+  { label: ["Blog és referenciák"], cells: ["–", { check: true, note: "korlátlan" }, { check: true, note: "korlátlan" }] },
+  { label: ["Technikai üzemeltetés"], cells: [check, check, { check: true, note: "kiemelt prioritással" }] },
+  { label: ["Szövegírás és szerkezettervezés"], cells: [check, check, check] },
+  { label: ["Dizájn"], cells: ["letisztult, időtálló", "egyedi, saját karakterrel", "egyedi, saját karakterrel"] },
+  {
+    label: ["Mérés"],
+    cells: ["–", measurement, [...measurement, ", ", term("conversionTracking", "konverziómérés"), " igény szerint"]],
+  },
+  { label: [term("integrations", "Integrált funkciók")], cells: ["–", check, check] },
+  { label: ["Többnyelvű oldal"], cells: ["–", check, check] },
+  {
+    label: ["Havi módosítási keret"],
+    cells: [
+      "havonta 1 apró módosítás (kb.\u00a030\u00a0perc)",
+      "rendszeres frissítések (havi\u00a02\u00a0óra)",
+      "bővítésre is elég (havi\u00a04\u00a0óra)",
+    ],
+  },
+  { label: ["Kivásárlási listaár"], cells: plans.map((plan) => `${plan.listPrice} + ÁFA`) },
+  { label: ["Levonás kivásárláskor"], cells: [deduction, deduction, deduction] },
+  { label: ["Kivásárlás 24 hónap után"], cells: ["0 Ft", "0 Ft", "0 Ft"] },
+];
+
+const notes = [
+  {
+    title: "A domain a tiéd marad",
+    text: "Ha már van domained, az a te neveden marad. Ha még nincs, segítünk megvásárolni, és az is a te nevedre kerül, nem a miénkre.",
+  },
+  {
+    title: "Extra oldal",
+    text: "Ha a csomagkereten túl további oldalra van szükséged: ",
+    strong: "+2 500 Ft + ÁFA / hó / oldal",
+  },
+  {
+    title: "Kereten felüli módosítás",
+    text: "A havi kereten túli egyedi kéréseket és fejlesztéseket az aktuális óradíjunkon számlázzuk.",
+  },
+];
+
+const cellClass = "border-b border-border px-6 py-4.5 max-sm:px-3 text-left align-top group-last:border-b-0";
+---
+
+<Base
+  title="Csomagok és árak"
+  description="Weboldal árak 0 Ft indulási díjjal, rejtett költségek nélkül. Három havidíjas csomag: START, PLUS és PRO."
+>
+  <main data-pricing data-mode="loyal">
+    <section class="pt-14 pb-16">
+      <div class="container-page flex flex-col items-center gap-6 text-center">
+        <Eyebrow dot={false} class="text-text-muted">Csomagok és árak</Eyebrow>
+        <h1 class="max-w-[62.5rem] text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] text-balance max-md:text-[2.5rem]">
+          <strong class="inline-block font-extrabold">Weboldal árak: 0&nbsp;Ft indulási díj,</strong> rejtett költségek nélkül
+        </h1>
+        <p class="max-w-[45rem] text-balance text-text-muted">
+          Mi intézzük a tárhelyet, a biztonságot, a mentéseket, a frissítéseket és a szövegírást is, minden csomagban
+          ugyanazzal a minőséggel. A különbség csak az oldal méretében és a funkciókban van.
+        </p>
+        <div
+          role="group"
+          aria-label="Konstrukció választó"
+          class="mt-4 flex flex-wrap justify-center gap-1 rounded-[4px] border border-border-strong p-1 max-sm:w-full"
+        >
+          {
+            modes.map(({ id, label }) => (
+              <button
+                type="button"
+                data-mode-button={id}
+                aria-pressed={id === "loyal" ? "true" : "false"}
+                class="min-h-11 cursor-pointer rounded-[4px] px-5 py-2 text-[1rem] font-semibold transition-colors duration-200 hover:bg-tint motion-reduce:transition-none max-sm:w-full aria-pressed:bg-text aria-pressed:text-background aria-pressed:shadow-[inset_0_-2px_0_var(--color-button-highlight)]"
+              >
+                {label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-22">
+      <div class="container-page flex flex-col items-center gap-8">
+        <div class="grid w-full grid-cols-3 gap-4 max-lg:mx-auto max-lg:max-w-[36rem] max-lg:grid-cols-1">
+          {plans.map((plan) => <PricingCard plan={plan} detailed />)}
+        </div>
+        <TextLink href="#comparison">Részletes összehasonlítás</TextLink>
+      </div>
+    </section>
+
+    <section class="theme-inverse py-22">
+      <div class="container-page flex flex-col gap-10">
+        <h2 id="comparison" class="heading-section scroll-mt-14"><strong>A csomagok</strong> összehasonlítása</h2>
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-labelledby="comparison">
+          <table class="w-full min-w-[48rem] border-separate border-spacing-0 text-[1.0625rem] leading-normal max-sm:min-w-[36rem] max-sm:text-[0.875rem]">
+            <thead>
+              <tr class="text-[1.4375rem] leading-tight max-sm:text-[1.0625rem]">
+                <td class="sticky left-0 w-1/4 max-sm:w-32 max-sm:min-w-32 border-b border-border-strong bg-background"></td>
+                {
+                  plans.map((plan) => (
+                    <th
+                      scope="col"
+                      class:list={["w-1/4 border-b border-border-strong px-6 py-6 max-sm:px-3 text-left font-extrabold", { "bg-tint": plan.featured }]}
+                    >
+                      {plan.name}
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody>
+              {
+                rows.map((row) => (
+                  <tr class="group">
+                    <th scope="row" class:list={[cellClass, "sticky left-0 bg-background pl-0 font-semibold max-sm:pl-0"]}>
+                      <FeatureText parts={row.label} />
+                    </th>
+                    {row.cells.map((cell, index) => (
+                      <td class:list={[cellClass, { "bg-tint": plans[index].featured }]}>
+                        {typeof cell === "string" ? (
+                          cell
+                        ) : Array.isArray(cell) ? (
+                          <FeatureText parts={cell} />
+                        ) : (
+                          <div class="flex gap-2">
+                            <svg role="img" aria-label="Benne van" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-none stroke-accent">
+                              <path d="M5 12.5l4.5 4.5L19 7" />
+                            </svg>
+                            {cell.note && <span>{cell.note}</span>}
+                          </div>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border py-22">
+      <div class="container-page flex flex-col gap-14">
+        <h2 class="heading-section"><strong>Fontos</strong> tudnivalók</h2>
+        <div class="-ml-[1.5625rem] grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-y-10 [clip-path:inset(0_0_0_1.5625rem)]">
+          {
+            notes.map((note) => (
+              <div class="flex min-w-0 flex-col gap-3 border-l border-border pr-8 pl-6">
+                <h3 class="heading-card">{note.title}</h3>
+                <p class="text-pretty text-text-muted">
+                  {note.text}
+                  {note.strong && (
+                    <>
+                      <strong class="font-semibold">{note.strong}</strong>.
+                    </>
+                  )}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <Faq />
+    <CallToAction text="Egy rövid, ingyenes konzultáción segítünk választani.">
+      <Fragment slot="title"><strong>Nem tudod,</strong> melyik csomag kell?</Fragment>
+    </CallToAction>
+  </main>
+</Base>
+
+<script>
+  // Switches the pricing terms between the 12-month commitment and the no-commitment version.
+  const page = document.querySelector<HTMLElement>("[data-pricing]");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode-button]");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (page) page.dataset.mode = button.dataset.modeButton;
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+    });
+  });
+</script>

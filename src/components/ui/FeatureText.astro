@@ -1,0 +1,24 @@
+---
+import type { FeaturePart } from "../../data/pricing";
+import Term from "./Term.astro";
+
+interface Props {
+  parts: FeaturePart[];
+}
+
+const { parts } = Astro.props;
+---
+
+{
+  parts.map((part) => {
+    if (typeof part === "string") return part;
+    if ("strong" in part) {
+      return (
+        <strong class="font-semibold">
+          <Astro.self parts={part.strong} />
+        </strong>
+      );
+    }
+    return <Term {...part} />;
+  })
+}

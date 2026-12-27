@@ -1,0 +1,32 @@
+// Site navigation, contact details and legal links shared by the header and footer.
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export const mainLinks: NavLink[] = [
+  { label: "Szolgáltatás", href: "/szolgaltatas" },
+  { label: "Csomagok és árak", href: "/arak" },
+  { label: "Referenciák", href: "/referenciak" },
+  { label: "Rólunk", href: "/rolunk" },
+];
+
+export const footerLinks: NavLink[] = [
+  ...mainLinks.slice(0, 3),
+  { label: "Tudástár", href: "/tudastar" },
+  ...mainLinks.slice(3),
+  { label: "Kapcsolat", href: "/kapcsolat" },
+];
+
+// The legal pages are not designed yet, so these point nowhere for now.
+export const legalLinks: NavLink[] = [
+  { label: "ÁSZF", href: "#" },
+  { label: "Adatvédelmi tájékoztató", href: "#" },
+  { label: "Impresszum", href: "#" },
+];
+
+export const contact = {
+  email: "hello@prossmark.hu",
+  phone: "+36 30 990 9406",
+  phoneHref: "tel:+36309909406",
+};

@@ -1,0 +1,67 @@
+---
+interface Props {
+  term: string;
+  definition: string;
+  /** Heading of the pop-up; defaults to the term itself. */
+  title?: string;
+}
+
+const { term, definition, title = term.charAt(0).toUpperCase() + term.slice(1) } = Astro.props;
+const id = `term-${crypto.randomUUID()}`;
+---
+
+<button
+  type="button"
+  data-term={id}
+  aria-describedby={id}
+  style={`anchor-name: --${id}`}
+  class="cursor-help underline decoration-dotted decoration-1 underline-offset-4"
+  >{term}</button
+><span
+  id={id}
+  popover
+  role="tooltip"
+  style={`position-anchor: --${id}`}
+  class="max-w-[min(18rem,calc(100vw-2rem))] rounded-[4px] border border-border-strong bg-background p-4 text-left text-[0.9375rem] leading-normal font-normal text-text opacity-0 transition-[opacity,display,overlay] transition-discrete duration-200 open:opacity-100 starting:open:opacity-0 motion-reduce:transition-none"
+  ><strong class="mb-1 block font-semibold">{title}</strong>{definition}</span
+>
+
+<script>
+  // Opens a term's pop-up on mouse hover or keyboard focus; tapping covers touch screens.
+  document.querySelectorAll<HTMLButtonElement>("[data-term]").forEach((button) => {
+    const popover = document.getElementById(button.dataset.term ?? "");
+    if (!popover) return;
+    let timer = 0;
+
+    const show = () => {
+      clearTimeout(timer);
+      if (!popover.matches(":popover-open")) popover.showPopover();
+    };
+    // The short delay lets the pointer travel from the term onto the pop-up.
+    const hide = () => {
+      timer = window.setTimeout(() => {
+        if (popover.matches(":popover-open")) popover.hidePopover();
+      }, 150);
+    };
+
+    for (const element of [button, popover]) {
+      element.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && show());
+      element.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && hide());
+    }
+    button.addEventListener("click", show);
+    button.addEventListener("focus", () => button.matches(":focus-visible") && show());
+    button.addEventListener("blur", hide);
+  });
+</script>
+
+<style>
+  /* Place the pop-up above its term. Browsers without anchor positioning keep it centred on screen. */
+  @supports (position-area: top) {
+    [popover] {
+      position-area: top;
+      position-try-fallbacks: flip-block;
+      inset: auto;
+      margin: 0.5rem;
+    }
+  }
+</style>

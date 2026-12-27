@@ -1,0 +1,54 @@
+---
+import { faqItems } from "../../data/faq";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section class="py-22">
+  <div class="container-page flex flex-wrap items-start gap-x-18 gap-y-14">
+    <SectionHeading eyebrow="GYIK" class="flex-[1_1_18.75rem]">
+      <Fragment slot="title"><strong>Gyakori</strong> kérdések</Fragment>
+      Nem találod a választ? <a href="/kapcsolat" class="link-underline font-semibold text-text">Írj nekünk</a>.
+    </SectionHeading>
+    <div class="max-w-[50rem] min-w-0 flex-[999_1_35rem] border-b border-border max-lg:basis-full">
+      {
+        faqItems.map((item, index) => (
+          <details open={index === 0} class="group border-border [&+details]:border-t">
+            <summary class="heading-card flex cursor-pointer list-none items-center justify-between gap-6 py-6 transition-[padding] duration-300 group-open:pb-3 motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <span aria-hidden="true" class="text-[1.75rem] leading-none font-normal text-accent">
+                <span class="group-open:hidden">+</span>
+                <span class="hidden group-open:inline">−</span>
+              </span>
+            </summary>
+            <p class="max-w-[43.75rem] pb-6 text-pretty text-text-muted">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Animate the answer's height and opacity. Browsers without this support open it instantly. */
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 0.3s ease,
+      opacity 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/global/fonts/geist-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/global/fonts/geist-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme static {
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Geist", "Helvetica Neue", Arial, sans-serif;
+
+  --color-*: initial;
+
+  /* Base palette: only semantic colors below may reference these. */
+  --color-teal-900: #0f2a2a;
+  --color-teal-700: #4a6060;
+  --color-teal-200: #afc0bd;
+  --color-gray-50: #f5f5f5;
+  --color-white: #ffffff;
+  --color-pink-500: #f2507a;
+
+  /* Semantic colors (light theme). */
+  --color-background: var(--color-gray-50);
+  --color-surface-raised: var(--color-white);
+  --color-overlay: color-mix(in srgb, var(--color-teal-900) 45%, transparent);
+  --color-text: var(--color-teal-900);
+  --color-text-muted: var(--color-teal-700);
+  --color-logo: var(--color-teal-900);
+  --color-accent: var(--color-pink-500);
+  --color-border: color-mix(in srgb, var(--color-teal-900) 20%, transparent);
+  --color-border-strong: var(--color-teal-900);
+  --color-tint: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
+  --color-button-highlight: color-mix(in srgb, var(--color-white) 26%, transparent);
+  --color-button-shade: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
+  --color-icon-surface: var(--color-teal-900);
+  --color-icon: var(--color-gray-50);
+}
+
+/* Dark theme follows the system setting. .theme-inverse marks the contrasting
+   bands, which always use the opposite theme of the page. */
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: var(--color-teal-900);
+      --color-surface-raised: color-mix(in srgb, var(--color-white) 9%, var(--color-teal-900));
+      --color-overlay: color-mix(in srgb, var(--color-teal-900) 75%, transparent);
+      --color-text: var(--color-gray-50);
+      --color-text-muted: var(--color-teal-200);
+      --color-logo: var(--color-white);
+      --color-border: color-mix(in srgb, var(--color-gray-50) 26%, transparent);
+      --color-border-strong: var(--color-gray-50);
+      --color-tint: color-mix(in srgb, var(--color-gray-50) 10%, transparent);
+      --color-button-highlight: color-mix(in srgb, var(--color-teal-900) 18%, transparent);
+      --color-button-shade: color-mix(in srgb, var(--color-white) 10%, transparent);
+      --color-icon-surface: color-mix(in srgb, var(--color-white) 18%, transparent);
+    }
+  }
+
+  .theme-inverse {
+    --color-background: var(--color-teal-900);
+    --color-text: var(--color-gray-50);
+    --color-text-muted: var(--color-teal-200);
+    --color-logo: var(--color-white);
+    --color-border: color-mix(in srgb, var(--color-gray-50) 26%, transparent);
+    --color-border-strong: var(--color-gray-50);
+    --color-tint: color-mix(in srgb, var(--color-gray-50) 10%, transparent);
+    --color-button-highlight: color-mix(in srgb, var(--color-teal-900) 18%, transparent);
+    --color-button-shade: color-mix(in srgb, var(--color-white) 10%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .theme-inverse {
+      --color-background: var(--color-gray-50);
+      --color-text: var(--color-teal-900);
+      --color-text-muted: var(--color-teal-700);
+      --color-logo: var(--color-teal-900);
+      --color-border: color-mix(in srgb, var(--color-teal-900) 20%, transparent);
+      --color-border-strong: var(--color-teal-900);
+      --color-tint: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
+      --color-button-highlight: color-mix(in srgb, var(--color-white) 26%, transparent);
+      --color-button-shade: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
+      --color-icon-surface: var(--color-teal-900);
+    }
+  }
+
+  :root {
+    color-scheme: light dark;
+    /* Keeps focused and anchored elements clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-[1.0625rem] leading-[1.6] text-text antialiased;
+  }
+
+  .theme-inverse {
+    @apply bg-background text-text;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 2.5rem;
+  @media (width < 40rem) {
+    padding-inline: 1.25rem;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility heading-section {
+  font-size: 3rem;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 300;
+  text-wrap: balance;
+  & strong {
+    font-weight: 800;
+  }
+  @media (width < 48rem) {
+    font-size: 2rem;
+  }
+}
+
+@utility heading-card {
+  font-size: 1.3125rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Underlined links: a 1px line at rest, and a 3px line that sweeps in from the left on hover.
+   Put it on an inline element (the link itself, or a span inside it). */
+@utility link-underline {
+  --line: var(--underline-color, var(--color-accent));
+  --line-rest: var(--underline-rest, var(--line));
+  padding-bottom: 0.125rem;
+  background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line-rest), var(--line-rest));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size:
+    0% 3px,
+    100% 1px;
+  box-decoration-break: clone;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  &:is(a:hover, a:focus-visible),
+  a:hover &,
+  a:focus-visible & {
+    background-size:
+      100% 3px,
+      100% 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+  @media (forced-colors: active) {
+    text-decoration-line: underline;
+  }
+}
+
+@theme {
+  --animate-tab-progress: tab-progress 6s linear;
+
+  @keyframes tab-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}

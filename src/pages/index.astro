@@ -1,0 +1,215 @@
+---
+import Base from "../layouts/Base.astro";
+import CallToAction from "../components/sections/CallToAction.astro";
+import Faq from "../components/sections/Faq.astro";
+import References from "../components/sections/References.astro";
+import WhyUs from "../components/sections/WhyUs.astro";
+import Button from "../components/ui/Button.astro";
+import Dot from "../components/ui/Dot.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import PricingCard from "../components/ui/PricingCard.astro";
+import ProcessStep from "../components/ui/ProcessStep.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TextLink from "../components/ui/TextLink.astro";
+import { plans } from "../data/pricing";
+
+const tabs = [
+  {
+    id: "dentist",
+    label: "Fogorvos",
+    title: "Fogorvos, egészségügy",
+    text: "Online időpontfoglaló, szolgáltatások és árak",
+    image: "dentist",
+    alt: "Fogorvosi weboldal mintája online időpontfoglalóval és árakkal",
+  },
+  {
+    id: "restaurant",
+    label: "Étterem",
+    title: "Étterem, kávézó",
+    text: "Étlap, nyitvatartás, asztalfoglalás",
+    image: "restaurant",
+    alt: "Éttermi weboldal mintája étlappal, nyitvatartással és asztalfoglalással",
+  },
+  {
+    id: "contractor",
+    label: "Kivitelező",
+    title: "Kivitelező, szakiparos",
+    text: "Árkalkulátor, ajánlatkérés, elvégzett munkák galériája",
+    image: "contractor",
+    alt: "Burkoló weboldalának mintája árkalkulátorral, ajánlatkéréssel és munkák galériájával",
+  },
+];
+
+const steps = [
+  { title: "Kapcsolatfelvétel", text: "Kitöltöd az űrlapot, vagy foglalsz egy rövid konzultációt." },
+  { title: "Konzultáció és csomagválasztás", text: "Átbeszéljük, mire van szükséged, és kiválasztjuk a cégedhez illő csomagot." },
+  { title: "Szerződés és első havidíj", text: "Hűségidővel nincs indulási díj. A szerződés aláírása és az első havidíj után indul a munka." },
+  { title: "Kész oldal pár hét alatt", text: "Az oldalt a szövegekkel együtt megtervezzük, aztán élesítjük." },
+  { title: "Folyamatos karbantartás", text: "Frissítünk, mentünk, és elvégezzük a kért módosításokat." },
+];
+
+const terms = [
+  {
+    title: "Hűségidő",
+    text: "12 hónap hűségidőt vállalsz, cserébe nincs indulási díj. Ha nem szeretnél hűségidőt, egyszeri indulási díjjal is kezdhetsz.",
+  },
+  {
+    title: "Kivásárlás",
+    text: "Ha a saját tulajdonodban szeretnéd tudni az oldalt, kivásárolhatod. Ha hűségidővel a 6. hónap után vásárolod ki, az addig befizetett havidíjak felét levonjuk a listaárból. 24 hónap után 0\u00a0Ft-ért a tiéd az oldal.",
+  },
+];
+---
+
+<Base
+  title="Havidíjas weboldal 0 Ft indulási díjjal"
+  description="Megtervezzük, megírjuk és elkészítjük a weboldaladat, utána pedig mi figyelünk rá."
+>
+  <main>
+    <section class="pt-8 pb-20">
+      <div class="container-page flex flex-wrap items-center gap-x-10 gap-y-14">
+        <div class="flex min-w-0 flex-[1_1_33rem] flex-col items-start gap-7">
+          <Eyebrow dot={false} class="text-text-muted">Havidíjas weboldal-szolgáltatás</Eyebrow>
+          <h1 class="text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] max-md:text-[2.5rem]">
+            <strong class="font-extrabold">Profi weboldal 0&nbsp;Ft indulási díjjal,</strong> kiszámítható havidíjért
+          </h1>
+          <p class="text-pretty text-text-muted">
+            Megtervezzük, megírjuk és elkészítjük a weboldaladat, utána pedig mi figyelünk rá. A tárhely, a biztonság, a
+            mentések, a frissítések és a módosítások a mi dolgunk. Neked csak a vállalkozásodra kell koncentrálnod.
+          </p>
+          <div class="mt-1 flex flex-wrap gap-3">
+            <Button href="/kapcsolat" dot>Ingyenes konzultációt kérek</Button>
+            <Button href="/arak" variant="secondary">Csomagok és árak</Button>
+          </div>
+          <p class="text-[0.9375rem] leading-normal font-semibold">
+            0 Ft indulási díj · 12 hónap hűségidő · rejtett költségek nélkül
+          </p>
+        </div>
+        <img
+          src="/home/hero-devices-1280.webp"
+          srcset="/home/hero-devices-800.webp 800w, /home/hero-devices-1280.webp 1280w"
+          sizes="(min-width: 80rem) 40rem, 100vw"
+          width="1280"
+          height="834"
+          alt="Kitalált hegyi vendégház weboldala laptopon és telefonon"
+          fetchpriority="high"
+          class="h-auto w-full min-w-0 flex-[999_1_37.5rem]"
+        />
+      </div>
+    </section>
+
+    <section class="border-t border-border py-22">
+      <div class="container-page flex flex-col gap-14">
+        <div class="flex flex-wrap items-end justify-between gap-8">
+          <SectionHeading eyebrow="Csomagok" class="max-w-[47.5rem]">
+            <Fragment slot="title"><strong>Havidíjas weboldal,</strong> három csomagban</Fragment>
+            Mi intézzük a tárhelyet, a biztonságot, a mentéseket, a frissítéseket és a szövegírást is, minden csomagban
+            ugyanazzal a minőséggel. A különbség csak az oldal méretében és a funkciókban van.
+          </SectionHeading>
+          <TextLink href="/arak">Részletes összehasonlítás</TextLink>
+        </div>
+        <div class="grid w-full grid-cols-3 gap-4 max-lg:mx-auto max-lg:max-w-[36rem] max-lg:grid-cols-1">
+          {plans.map((plan) => <PricingCard plan={plan} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-border py-22">
+      <div class="container-page grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] items-center gap-x-18 gap-y-12">
+        <SectionHeading eyebrow="A cégedre szabva" class="min-w-0">
+          <Fragment slot="title"><strong>Olyan weboldalt készítünk,</strong> amilyet a te ügyfeleid keresnek</Fragment>
+          Egy fogorvosnak mást kell tudnia a weboldalának, mint egy étteremnek. A konzultáción kiderül, mire van szükséged,
+          és aszerint építjük fel az oldalt.
+          <TextLink slot="action" href="/szolgaltatas">Mit kapsz a havidíjért?</TextLink>
+        </SectionHeading>
+        <div data-tabs class="min-w-0 overflow-hidden rounded-[4px] border border-border-strong">
+          <div class="flex items-center justify-between gap-4 bg-text pt-2 pr-4 pl-2">
+            <div role="tablist" aria-label="Példák tevékenység szerint" class="flex flex-wrap gap-1">
+              {
+                tabs.map(({ id, label }, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`tab-${id}`}
+                    aria-controls={`panel-${id}`}
+                    aria-selected={index === 0 ? "true" : "false"}
+                    tabindex={index === 0 ? 0 : -1}
+                    class="group relative min-h-11 cursor-pointer overflow-hidden rounded-t-[4px] px-5 text-[0.9375rem] font-semibold text-background transition-colors duration-200 hover:bg-background/15 motion-reduce:transition-none aria-selected:bg-background aria-selected:text-text max-sm:px-3"
+                  >
+                    {label}
+                    <span
+                      data-progress
+                      aria-hidden="true"
+                      class="absolute inset-x-0 bottom-0 hidden h-[3px] origin-left animate-tab-progress bg-accent group-aria-selected:block motion-reduce:hidden!"
+                    />
+                  </button>
+                ))
+              }
+            </div>
+            <span aria-hidden="true" class="flex gap-1.5 pb-2 max-sm:hidden">
+              <Dot class="size-2.5" /><Dot class="size-2.5" />
+            </span>
+          </div>
+          {
+            tabs.map(({ id, title, text, image, alt }, index) => (
+              <div role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} hidden={index !== 0}>
+                <img
+                  src={`/home/example-${image}-1280.webp`}
+                  srcset={`/home/example-${image}-800.webp 800w, /home/example-${image}-1280.webp 1280w`}
+                  sizes="(min-width: 64rem) 35rem, 100vw"
+                  width="1280"
+                  height="800"
+                  alt={alt}
+                  fetchpriority="low"
+                  class="h-auto w-full"
+                />
+                <div class="flex flex-col gap-1.5 border-t border-border-strong p-6">
+                  <h3 class="heading-card">{title}</h3>
+                  <p class="text-text-muted">{text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="theme-inverse py-22">
+      <div class="container-page flex flex-col gap-16">
+        <SectionHeading eyebrow="Hogyan működik?">
+          <Fragment slot="title"><strong>Az első beszélgetéstől</strong> a kész oldalig</Fragment>
+        </SectionHeading>
+        <ol class="-ml-[1.5625rem] grid grid-cols-[repeat(auto-fit,minmax(min(100%,12.5rem),1fr))] gap-y-10 [clip-path:inset(0_0_0_1.5625rem)]">
+          {
+            steps.map((step, index) => (
+              <ProcessStep number={String(index + 1).padStart(2, "0")} title={step.title}>
+                {step.text}
+              </ProcessStep>
+            ))
+          }
+        </ol>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,25rem),1fr))] gap-x-16 gap-y-8 rounded-[4px] border border-border p-10 max-sm:p-6">
+          {
+            terms.map((term) => (
+              <div class="flex flex-col gap-2.5">
+                <h3 class="heading-card">{term.title}</h3>
+                <p class="text-pretty text-text-muted">{term.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <WhyUs />
+    <References />
+    <Faq />
+    <CallToAction text="Egy rövid, ingyenes konzultáción átbeszéljük, mire van szükséged, és pontos ajánlatot adunk.">
+      <Fragment slot="title"><strong>Nézzük meg,</strong> melyik csomag illik a cégedhez</Fragment>
+    </CallToAction>
+  </main>
+</Base>
+
+<script>
+  // Wires up the industry example tabs.
+  import "../scripts/industry-tabs";
+</script>

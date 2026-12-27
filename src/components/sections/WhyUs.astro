@@ -1,0 +1,59 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section class="py-22">
+  <div class="container-page grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] items-start gap-x-18 gap-y-14">
+    <SectionHeading eyebrow="Miért éri meg ez nekünk?">
+      <Fragment slot="title"><strong>Jogos kérdés:</strong> hogyan éri meg nekünk a 0&nbsp;Ft indulási díj?</Fragment>
+      Egy egyedi céges weboldal elkészítése a piacon <span class="whitespace-nowrap">300 000–500 000 Ft</span>, egy
+      összetettebb oldalé akár <span class="whitespace-nowrap">800 000 Ft</span> is lehet. Mi ezt nem kérjük el előre. Az
+      oldal ára idővel, a havidíjakból térül meg.
+    </SectionHeading>
+    <ul>
+      <li class="flex items-start gap-6 py-8 first:pt-0 last:pb-0 [&+li]:border-t [&+li]:border-border">
+        <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" class="flex-none">
+          <rect x="0.5" y="0.5" width="63" height="63" rx="15" class="fill-icon-surface stroke-icon-surface"></rect>
+          <rect x="16" y="18" width="32" height="32" rx="5" fill="none" stroke-width="2.5" class="stroke-icon" />
+          <path d="M25 13v9M39 13v9" stroke-width="2.5" stroke-linecap="round" fill="none" class="stroke-icon" />
+          <circle cx="32" cy="35" r="6" class="fill-accent" />
+        </svg>
+        <div class="flex min-w-0 flex-col gap-2">
+          <h3 class="heading-card">Hosszú távra tervezünk</h3>
+          <p class="text-pretty text-text-muted">
+            Nem az első hónapokon akarunk nyerni. Azzal számolunk, hogy az ügyfeleink elégedettek, ezért a 12 hónapos
+        hűségidő után is velünk maradnak.
+          </p>
+        </div>
+      </li>
+      <li class="flex items-start gap-6 py-8 first:pt-0 last:pb-0 [&+li]:border-t [&+li]:border-border">
+        <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" class="flex-none">
+          <rect x="0.5" y="0.5" width="63" height="63" rx="15" class="fill-icon-surface stroke-icon-surface"></rect>
+          <circle cx="22" cy="24" r="6" class="fill-accent" />
+          <circle cx="42" cy="24" r="6" class="fill-accent" />
+          <path d="M19 39c3 6.5 8 9.5 13 9.5s10-3 13-9.5" stroke-width="2.5" stroke-linecap="round" fill="none" class="stroke-icon" />
+        </svg>
+        <div class="flex min-w-0 flex-col gap-2">
+          <h3 class="heading-card">Csak akkor éri meg, ha elégedett vagy</h3>
+          <p class="text-pretty text-text-muted">
+            A bevételünk abból jön, hogy évek múlva is velünk dolgozol. Ezért a gondos munka, a gyors válasz és a naprakész
+        oldal nekünk is érdekünk.
+          </p>
+        </div>
+      </li>
+      <li class="flex items-start gap-6 py-8 first:pt-0 last:pb-0 [&+li]:border-t [&+li]:border-border">
+        <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" class="flex-none">
+          <rect x="0.5" y="0.5" width="63" height="63" rx="15" class="fill-icon-surface stroke-icon-surface"></rect>
+          <path d="M47 24.5A17 17 0 1 0 49 32M47.5 14.5v10h-10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" class="stroke-icon" />
+          <circle cx="32" cy="32" r="6" class="fill-accent" />
+        </svg>
+        <div class="flex min-w-0 flex-col gap-2">
+          <h3 class="heading-card">Kiszámítható bevételből dolgozunk</h3>
+          <p class="text-pretty text-text-muted">
+            A havidíjakból kiszámítható bevételünk van, így több időnk jut a meglévő ügyfeleinkre.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

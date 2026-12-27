@@ -1,0 +1,68 @@
+---
+import { mainLinks } from "../../data/navigation";
+import Button from "../ui/Button.astro";
+import Logo from "./Logo.astro";
+
+const current = Astro.url.pathname.replace(/\/$/, "");
+const bar = "absolute left-2.5 h-0.5 w-6 rounded-full bg-text transition duration-300 motion-reduce:transition-none";
+---
+
+<header data-header class="peer group sticky top-0 z-50 border-b border-transparent bg-background transition-colors duration-300 data-scrolled:border-border motion-reduce:transition-none max-lg:data-open:bg-surface-raised">
+  <div class="container-page flex min-h-22 flex-wrap items-center gap-x-8 max-lg:gap-x-2 max-md:min-h-18">
+    <Logo class="mr-auto text-[1.875rem] leading-[2.75rem] max-sm:text-[1.375rem] max-[22.5rem]:text-[1.25rem]" />
+    <nav
+      id="main-menu"
+      aria-label="Főmenü"
+      class="text-[1rem] font-semibold max-lg:invisible max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:grid max-lg:grid-rows-[0fr] max-lg:bg-surface-raised max-lg:transition-[grid-template-rows,visibility] max-lg:duration-300 max-lg:group-data-open:visible max-lg:group-data-open:grid-rows-[1fr] motion-reduce:transition-none"
+    >
+      <div class="max-lg:max-h-[calc(100dvh-4.5rem)] max-lg:min-h-0 max-lg:overflow-y-auto">
+        <ul class="flex items-center gap-8 max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:border-b max-lg:border-border max-lg:px-10 max-lg:pb-4 max-sm:px-5">
+        {
+          mainLinks.map(({ label, href }) => (
+            <li class="max-lg:border-t max-lg:border-border">
+              <a
+                href={href}
+                aria-current={current === href ? "page" : undefined}
+                class="block leading-[2.75rem] [--underline-rest:transparent] max-lg:py-1.5 aria-[current=page]:[--underline-rest:var(--color-accent)]"
+              >
+                <span class="link-underline">{label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      </div>
+    </nav>
+    <Button href="/kapcsolat" dot class="max-lg:gap-1.5 max-lg:py-2.5 max-lg:pr-2.5 max-lg:pl-2 max-lg:text-[0.75rem] max-[22.5rem]:[&>span]:hidden">
+      Kapcsolatfelvétel
+    </Button>
+    <button
+      type="button"
+      data-menu-toggle
+      aria-controls="main-menu"
+      aria-expanded="false"
+      aria-label="Menü megnyitása"
+      class="relative -mr-2.5 hidden size-11 flex-none cursor-pointer max-lg:block"
+    >
+      <span aria-hidden="true" class:list={[bar, "top-3.5 group-data-open:translate-y-[0.4375rem] group-data-open:rotate-45"]}></span>
+      <span aria-hidden="true" class:list={[bar, "top-[1.3125rem] group-data-open:opacity-0"]}></span>
+      <span aria-hidden="true" class:list={[bar, "top-7 group-data-open:-translate-y-[0.4375rem] group-data-open:-rotate-45"]}></span>
+    </button>
+  </div>
+</header>
+<div
+  data-menu-overlay
+  aria-hidden="true"
+  class="invisible fixed inset-0 z-40 bg-overlay opacity-0 transition-[opacity,visibility] duration-300 peer-data-open:visible peer-data-open:opacity-100 motion-reduce:transition-none lg:hidden"
+>
+</div>
+
+<script>
+  // Wires up the mobile menu and draws the header line once the page has scrolled.
+  import "../../scripts/mobile-menu";
+
+  const header = document.querySelector("[data-header]");
+  const markScrolled = () => header?.toggleAttribute("data-scrolled", window.scrollY > 0);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
+</script>
