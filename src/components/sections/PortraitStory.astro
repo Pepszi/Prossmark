@@ -17,8 +17,8 @@ const stats = [
   <section class="border-b border-border pt-16 pb-22">
     <div class="container-page flex flex-col items-center gap-6 text-center">
       <Eyebrow dot={false} class="text-text-muted">Rólunk</Eyebrow>
-      <h1 class="max-w-[62.5rem] text-[6.5rem] leading-none font-light tracking-[-0.04em] text-balance max-lg:text-[4.5rem] max-sm:text-[2.75rem]">
-        <strong class="font-extrabold">Ki áll</strong> a Prossmark mögött?
+      <h1 aria-label="Ki áll a Prossmark mögött?" class="max-w-[62.5rem] text-[6.5rem] leading-none font-light tracking-[-0.04em] text-balance max-lg:text-[4.5rem] max-sm:text-[2.75rem]">
+        <strong class="font-extrabold">Ki áll</strong> a Prossmark m<span data-umlaut>ö</span>g<span data-umlaut>ö</span>tt?
       </h1>
       <div data-portrait-start class="relative mt-6 aspect-[4/5] w-full max-w-[27.5rem]">
         <div
@@ -88,6 +88,38 @@ const stats = [
 </div>
 
 <style>
+  /* The dots of the two "ö" letters are the brand's pink dots: the gradient colors only the part above the letter. */
+  @property --umlaut-color {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+  }
+  [data-umlaut] {
+    --umlaut-color: var(--color-accent);
+    background: linear-gradient(var(--umlaut-color) 0.435em, currentColor 0.435em);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-umlaut] {
+      animation: umlaut-light 0.8s ease 0.7s both;
+    }
+    [data-umlaut] + [data-umlaut] {
+      animation-delay: 1s;
+    }
+  }
+  @keyframes umlaut-light {
+    from {
+      --umlaut-color: var(--color-text);
+    }
+  }
+  @media (forced-colors: active) {
+    [data-umlaut] {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+
   /* Only when the scroll animation runs; otherwise both photos and all text simply show. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     [data-portrait-static],
