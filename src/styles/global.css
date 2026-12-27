@@ -40,7 +40,6 @@
   --color-text-muted: var(--color-teal-700);
   --color-logo: var(--color-teal-900);
   --color-accent: var(--color-pink-500);
-  --color-photo-backdrop: var(--color-white);
   --color-border: color-mix(in srgb, var(--color-teal-900) 20%, transparent);
   --color-border-strong: var(--color-teal-900);
   --color-tint: color-mix(in srgb, var(--color-teal-900) 7%, transparent);

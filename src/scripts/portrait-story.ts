@@ -1,6 +1,4 @@
 // Scroll-driven stop motion: one frame travels between two slots and flips through the photos.
-import { paintDotWash } from "./dot-wash";
-
 const root = document.querySelector<HTMLElement>("[data-portrait-story]");
 
 if (root) {
@@ -10,7 +8,6 @@ if (root) {
   const frame = find("frame");
   const still = find("static");
   const text = find("text");
-  const wash = frame.querySelector("canvas")!;
   const images = [...frame.querySelectorAll("img")];
   // Must match the media query that hides the static photo and the text in PortraitStory.astro.
   const motion = window.matchMedia("(scripting: enabled) and (prefers-reduced-motion: no-preference)");
@@ -43,8 +40,6 @@ if (root) {
     frame.style.transform = `translate(${path.x * progress}px, ${path.y * progress}px) scale(${scale})`;
     frame.style.borderRadius = `${4 / scale}px`;
     show(frameAt(progress));
-    // The backdrop turns accent while the photos change. The frame is 4:5.
-    paintDotWash(wash, frame.offsetWidth, frame.offsetWidth * 1.25, clamp((progress - 0.15) / 0.65));
     const reveal = clamp((progress - 0.7) / 0.2);
     text.style.opacity = String(reveal);
     text.style.transform = `translateY(${16 * (1 - reveal)}px)`;
@@ -60,7 +55,6 @@ if (root) {
       text.removeAttribute("style");
       still.removeAttribute("style");
       show(0);
-      paintDotWash(wash, 0, 0, 0);
       return;
     }
     const from = start.getBoundingClientRect();

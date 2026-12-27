@@ -6,6 +6,10 @@ const srcset = (base: string) => `${base}-480.webp 480w, ${base}-800.webp 800w, 
 // The frame is laid out at the size of the larger slot, so every image is requested for that size.
 const sizes = "(min-width: 64.5rem) 35.25rem, (min-width: 30rem) 27.5rem, 100vw";
 
+// The photos are cut off at the thighs, so their lower edge fades and blurs away.
+const fade = "mask-b-from-76% mask-b-to-99%";
+const blur = "pointer-events-none absolute inset-x-0 bottom-0 h-[22%] mask-t-from-25% backdrop-blur-[4px]";
+
 const stats = [
   { value: "7 év", label: "tapasztalat weboldalak készítésében" },
   { value: "40+", label: "elkészült weboldal" },
@@ -23,9 +27,8 @@ const stats = [
       <div data-portrait-start class="relative mt-6 aspect-[4/5] w-full max-w-[27.5rem]">
         <div
           data-portrait-frame
-          class="absolute top-0 left-0 z-10 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px] bg-photo-backdrop"
+          class:list={["absolute top-0 left-0 z-10 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px]", fade]}
         >
-          <canvas aria-hidden="true" class="absolute inset-0 size-full"></canvas>
           {
             frames.map((base, index) => (
               <img
@@ -42,6 +45,7 @@ const stats = [
               />
             ))
           }
+          <div aria-hidden="true" class={blur}></div>
         </div>
       </div>
     </div>
@@ -50,17 +54,19 @@ const stats = [
   <section class="py-22">
     <div class="container-page grid grid-cols-2 items-center gap-x-18 gap-y-14 max-[64.5rem]:grid-cols-1">
       <div data-portrait-end class="w-full max-[64.5rem]:max-w-[27.5rem] max-[64.5rem]:justify-self-center">
-        <img
-          data-portrait-static
-          src={`${frames[7]}-800.webp`}
-          srcset={srcset(frames[7])}
-          sizes={sizes}
-          width="1200"
-          height="1500"
-          alt="Madácsi Péter karba tett kézzel"
-          fetchpriority="low"
-          class="aspect-[4/5] w-full rounded-[4px] bg-accent object-cover"
-        />
+        <div data-portrait-static class:list={["relative aspect-[4/5] w-full overflow-hidden rounded-[4px]", fade]}>
+          <img
+            src={`${frames[7]}-800.webp`}
+            srcset={srcset(frames[7])}
+            sizes={sizes}
+            width="1200"
+            height="1500"
+            alt="Madácsi Péter karba tett kézzel"
+            fetchpriority="low"
+            class="size-full object-cover"
+          />
+          <div aria-hidden="true" class={blur}></div>
+        </div>
       </div>
       <div data-portrait-text class="flex min-w-0 flex-col gap-6">
         <h2 class="text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] max-md:text-[2.5rem]">
