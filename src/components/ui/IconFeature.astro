@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  /** SVG path of the icon's outline, drawn on a 64×64 rounded square. */
+  outline: string;
+  /** Accent dots as [x, y, radius]. */
+  dots: number[][];
+}
+
+const { title, outline, dots } = Astro.props;
+---
+
+<li class="flex min-w-0 flex-col gap-3 border-l border-border pr-8 pl-6">
+  <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" class="mb-3 flex-none">
+    <rect x="0.5" y="0.5" width="63" height="63" rx="15" class="fill-icon-surface stroke-icon-border" />
+    <path d={outline} fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stroke-icon" />
+    {dots.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} class="fill-accent" />)}
+  </svg>
+  <h3 class="heading-card">{title}</h3>
+  <p class="text-pretty text-text-muted"><slot /></p>
+</li>

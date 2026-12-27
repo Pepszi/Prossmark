@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import CallToAction from "../components/sections/CallToAction.astro";
+import PortraitStory from "../components/sections/PortraitStory.astro";
+import References from "../components/sections/References.astro";
+import WhyUs from "../components/sections/WhyUs.astro";
+import Dot from "../components/ui/Dot.astro";
+import IconFeature from "../components/ui/IconFeature.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+
+const promises = [
+  {
+    title: "Gyorsan válaszolunk",
+    text: "Ha írsz nekünk, munkanapokon még aznap válaszolunk.",
+    outline: "M15 32a17 17 0 1 0 34 0a17 17 0 1 0-34 0M32 21.5V32l8 5",
+    dots: [[32, 32, 4.5]],
+  },
+  {
+    title: "Előre szólunk",
+    text: "Ha egy kérés túllépi a havi keretet, mindig előre jelezzük, mielőtt hozzákezdünk.",
+    outline: "M20.5 41V28.5a11.5 11.5 0 0 1 23 0V41M15.5 41h33",
+    dots: [[32, 48, 4]],
+  },
+  {
+    title: "Megelőzzük a bajt",
+    text: "Rendszeresen frissítünk és mentünk, hogy ne akkor kelljen javítani, amikor már gond van.",
+    outline: "M32 14l15 5.5V31c0 9-6 15.5-15 19-9-3.5-15-10-15-19V19.5z",
+    dots: [[32, 31.5, 6]],
+  },
+  {
+    title: "A domain a tiéd marad",
+    text: "Az első naptól a te neveden van, akkor is, ha egyszer továbblépsz.",
+    outline: "M15.5 39a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M32 32l16-16M41 23l6 6",
+    dots: [[25, 39, 4]],
+  },
+  {
+    title: "Átlátható árak",
+    text: "Fix havidíj, előre ismert kivásárlási ár, rejtett költségek nélkül.",
+    outline: "M16 32.5V19a3 3 0 0 1 3-3h13.5L49 32.5 32.5 49z",
+    dots: [[25, 25, 4]],
+  },
+  {
+    title: "Érthetően beszélünk",
+    text: "Szakzsargon nélkül magyarázunk el mindent, és minden kérdésedre egyenes választ kapsz.",
+    outline: "M19 15h26a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H31l-9 8v-8h-3a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4zM33 28h9",
+    dots: [[24.5, 28, 4.5]],
+  },
+];
+
+// Each logo has a second file for the dark theme. Sizes are the SVG's own, the class sets the drawn height.
+const tools = [
+  { name: "Astro", file: "astro", width: 512, height: 135, size: "h-[2.375rem]", text: "Erre épülnek az oldalak: gyorsan betöltenek, minden eszközön." },
+  { name: "Sanity", file: "sanity", width: 435, height: 154, size: "h-9", text: "Tartalomkezelő, amelyben a szövegek, képek és blogbejegyzések rendezetten élnek." },
+  { name: "Cloudflare", file: "cloudflare", width: 512, height: 76, size: "h-7", text: "Gyors kiszolgálás a világ bármely pontjáról és védelem a támadások ellen." },
+  { name: "Calendly", file: "calendly", width: 156, height: 32, size: "h-[2.125rem]", text: "Online időpontfoglaló: az ügyfeleid maguk választanak szabad időpontot, oda-vissza levelezés nélkül." },
+  { name: "MailerLite", file: "mailerlite", width: 200, height: 51, size: "h-[2.625rem]", text: "Hírlevél és feliratkozás: az oldalról közvetlenül a levelezőlistádra kerülnek az érdeklődők." },
+];
+
+const card = "flex min-w-0 flex-col items-start gap-6 rounded-[4px] border p-8";
+---
+
+<Base
+  title="Rólunk"
+  description="Ismerd meg, ki áll a Prossmark mögött: Madácsi Péter, hét év weboldal-készítési tapasztalattal."
+>
+  <main>
+    <PortraitStory />
+    <References />
+    <WhyUs />
+
+    <section class="theme-inverse py-22">
+      <div class="container-page flex flex-col gap-14">
+        <SectionHeading eyebrow="Hogyan dolgozunk?" class="max-w-[47.5rem]">
+          <Fragment slot="title"><strong>Amit minden ügyfelünknek</strong> vállalunk</Fragment>
+        </SectionHeading>
+        <ul class="-ml-[1.5625rem] grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-y-14 [clip-path:inset(0_0_0_1.5625rem)]">
+          {
+            promises.map((promise) => (
+              <IconFeature title={promise.title} outline={promise.outline} dots={promise.dots}>
+                {promise.text}
+              </IconFeature>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="py-22">
+      <div class="container-page flex flex-col gap-14">
+        <SectionHeading eyebrow="Eszközök és technológia" class="max-w-[40rem]">
+          <Fragment slot="title"><strong>Amivel</strong> dolgozunk</Fragment>
+          Bevált, modern eszközök. Neked ebből annyi látszik, hogy az oldalad gyors, biztonságos és könnyen frissíthető.
+        </SectionHeading>
+        <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-6">
+          {
+            tools.map((tool) => (
+              <li class:list={[card, "border-border"]}>
+                <div class="flex h-12 items-center">
+                  <picture>
+                    <source srcset={`/about/tools/${tool.file}-dark.svg`} media="(prefers-color-scheme: dark)" />
+                    <img
+                      src={`/about/tools/${tool.file}.svg`}
+                      width={tool.width}
+                      height={tool.height}
+                      alt={tool.name}
+                      loading="lazy"
+                      class:list={["w-auto", tool.size]}
+                    />
+                  </picture>
+                </div>
+                <p class="text-pretty text-text-muted">{tool.text}</p>
+              </li>
+            ))
+          }
+          <li class:list={[card, "border-border-strong"]}>
+            <span class="relative block size-12">
+              <Dot class="size-12" />
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke-width="2.5" stroke-linecap="round" class="absolute inset-0 m-auto stroke-icon-on-accent">
+                <path d="M11 3v16M3 11h16" />
+              </svg>
+            </span>
+            <p class="text-pretty text-text-muted">
+              <strong class="font-semibold text-text">Bármi, amire még szükséged van.</strong> Ha a cégednek más eszköz
+              kell, azt is beépítjük az oldalba.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <CallToAction text="Egy rövid, ingyenes beszélgetésen kiderül, tudunk-e segíteni.">
+      <Fragment slot="title"><strong>Ismerkedjünk</strong> meg</Fragment>
+    </CallToAction>
+  </main>
+</Base>

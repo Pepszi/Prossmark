@@ -1,0 +1,101 @@
+---
+import Eyebrow from "../ui/Eyebrow.astro";
+
+const frames = [1, 2, 3, 4, 5, 6, 7, 8].map((number) => `/about/peter/peter-0${number}`);
+const srcset = (base: string) => `${base}-480.webp 480w, ${base}-800.webp 800w, ${base}-1200.webp 1200w`;
+// The frame is laid out at the size of the larger slot, so every image is requested for that size.
+const sizes = "(min-width: 64.5rem) 35.25rem, (min-width: 30rem) 27.5rem, 100vw";
+
+const stats = [
+  { value: "7 év", label: "tapasztalat weboldalak készítésében" },
+  { value: "40+", label: "elkészült weboldal" },
+  { value: "Aznap", label: "válaszolunk munkanapokon" },
+];
+---
+
+<div data-portrait-story>
+  <section class="border-b border-border pt-16 pb-22">
+    <div class="container-page flex flex-col items-center gap-6 text-center">
+      <Eyebrow dot={false} class="text-text-muted">Rólunk</Eyebrow>
+      <h1 class="max-w-[62.5rem] text-[6.5rem] leading-none font-light tracking-[-0.04em] text-balance max-lg:text-[4.5rem] max-sm:text-[2.75rem]">
+        <strong class="font-extrabold">Ki áll</strong> a Prossmark mögött?
+      </h1>
+      <div data-portrait-start class="relative mt-6 aspect-[4/5] w-full max-w-[27.5rem]">
+        <div
+          data-portrait-frame
+          class="absolute top-0 left-0 z-10 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px] bg-photo-backdrop"
+        >
+          {
+            frames.map((base, index) => (
+              <img
+                src={`${base}-800.webp`}
+                srcset={srcset(base)}
+                sizes={sizes}
+                width="1200"
+                height="1500"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                fetchpriority={index === 0 ? "high" : "low"}
+                class:list={["absolute inset-0 size-full object-cover", { "opacity-0": index > 0 }]}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-22">
+    <div class="container-page grid grid-cols-2 items-center gap-x-18 gap-y-14 max-[64.5rem]:grid-cols-1">
+      <div data-portrait-end class="w-full max-[64.5rem]:max-w-[27.5rem] max-[64.5rem]:justify-self-center">
+        <img
+          data-portrait-static
+          src={`${frames[7]}-800.webp`}
+          srcset={srcset(frames[7])}
+          sizes={sizes}
+          width="1200"
+          height="1500"
+          alt="Madácsi Péter karba tett kézzel"
+          fetchpriority="low"
+          class="aspect-[4/5] w-full rounded-[4px] bg-photo-backdrop object-cover"
+        />
+      </div>
+      <div data-portrait-text class="flex min-w-0 flex-col gap-6">
+        <h2 class="text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] max-md:text-[2.5rem]">
+          <strong class="font-extrabold">Madácsi</strong> Péter
+        </h2>
+        <p class="text-pretty text-text-muted">
+          Hét éve tervezek és fejlesztek weboldalakat, eddig több mint 40 készült el. Dolgoztam filmstúdiónak,
+          szépségszalonnak és technológiai cégeknek is. A Prossmarkot azért indítottam el, hogy egy jó weboldal ne a
+          kezdőtőkén múljon, hanem minden vállalkozásnak elérhető legyen.
+        </p>
+        <ul class="mt-6 -ml-[1.3125rem] grid grid-cols-[repeat(auto-fit,minmax(9.375rem,1fr))] gap-y-6 [clip-path:inset(0_0_0_1.3125rem)]">
+          {
+            stats.map((stat) => (
+              <li class="flex min-w-0 flex-col gap-2 border-l border-border pr-4 pl-5">
+                <p class="text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.04em]">{stat.value}</p>
+                <p class="text-[1rem] leading-normal text-text-muted">{stat.label}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  /* Only when the scroll animation runs; otherwise both photos and all text simply show. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-portrait-static],
+    [data-portrait-text] {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // Moves the portrait from the hero into the profile section while the page scrolls.
+  import "../../scripts/portrait-story";
+</script>

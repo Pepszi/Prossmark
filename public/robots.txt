@@ -1,0 +1,9 @@
+# Only peter-08 (the main portrait) may appear in image search; frames 01-07 are animation steps.
+User-agent: Googlebot-Image
+Disallow: /about/peter/peter-01-
+Disallow: /about/peter/peter-02-
+Disallow: /about/peter/peter-03-
+Disallow: /about/peter/peter-04-
+Disallow: /about/peter/peter-05-
+Disallow: /about/peter/peter-06-
+Disallow: /about/peter/peter-07-

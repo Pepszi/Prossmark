@@ -31,6 +31,7 @@
   --color-gray-50: #f5f5f5;
   --color-white: #ffffff;
   --color-pink-500: #f2507a;
+  --color-gray-200: #e4e7e6;
 
   /* Semantic colors (light theme). */
   --color-background: var(--color-gray-50);
@@ -40,6 +41,7 @@
   --color-text-muted: var(--color-teal-700);
   --color-logo: var(--color-teal-900);
   --color-accent: var(--color-pink-500);
+  --color-photo-backdrop: var(--color-gray-200);
   --color-border: color-mix(in srgb, var(--color-teal-900) 20%, transparent);
   --color-border-strong: var(--color-teal-900);
   --color-tint: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
@@ -47,6 +49,7 @@
   --color-button-shade: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
   --color-icon-surface: var(--color-teal-900);
   --color-icon: var(--color-gray-50);
+  --color-icon-on-accent: var(--color-teal-900);
   --color-icon-border: color-mix(in srgb, var(--color-white) 18%, transparent);
 }
 
