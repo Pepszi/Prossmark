@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+import Dot from "../components/ui/Dot.astro";
+import ProcessStep from "../components/ui/ProcessStep.astro";
+
+const steps = [
+  { title: "Felvesszük veled a kapcsolatot", text: "Telefonon vagy e-mailben egyeztetjük a konzultáció időpontját." },
+  { title: "Konzultáció", text: "Átbeszéljük a céged igényeit, és közösen kiválasztjuk a csomagot." },
+  {
+    title: "Indul a munka",
+    text: "A szerződés aláírása és az első havidíj befizetése után elkezdjük, és pár hét alatt elkészül az oldal.",
+  },
+];
+
+const checklist = [
+  "A logód, ha van",
+  "Meglévő szövegek, árlista, szolgáltatások listája",
+  "Képek a cégedről, termékeidről vagy munkáidról",
+  "A domain adatai, ha már van domained",
+  "Néhány weboldal, ami tetszik (akár versenytársaké)",
+];
+---
+
+<Base title="Köszönjük" description="Megkaptuk az üzenetedet. Munkanapokon még aznap válaszolunk." noindex>
+  <main>
+    <section class="pt-16 pb-18">
+      <div class="container-page flex flex-col gap-8">
+        <svg aria-hidden="true" width="88" height="88" viewBox="0 0 64 64" class="flex-none">
+          <rect x="0.5" y="0.5" width="63" height="63" rx="15" class="fill-icon-frame-fill stroke-icon-frame-border" />
+          <circle cx="22" cy="24" r="6" class="fill-accent" />
+          <circle cx="42" cy="24" r="6" class="fill-accent" />
+          <path d="M19 39c3 6.5 8 9.5 13 9.5s10-3 13-9.5" fill="none" stroke-width="2.5" stroke-linecap="round" class="stroke-icon" />
+        </svg>
+        <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-7">
+          <h1 class="max-w-[43.75rem] flex-[1_1_35rem] text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] text-balance max-md:basis-full max-md:text-[2.5rem]">
+            <strong class="font-extrabold">Megkaptuk,</strong> köszönjük!
+          </h1>
+          <p class="max-w-[26.75rem] flex-[1_1_22.5rem] pb-1.5 text-pretty text-text-muted max-md:basis-full">
+            Munkanapokon még aznap válaszolunk. Ha időpontot foglaltál, a visszaigazolást e-mailben is elküldtük.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="theme-inverse py-22">
+      <div class="container-page">
+        <ol class="-ml-[1.5625rem] grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-y-14 [clip-path:inset(0_0_0_1.5625rem)]">
+          {
+            steps.map((step, index) => (
+              <ProcessStep number={String(index + 1).padStart(2, "0")} title={step.title} headingLevel="h2">
+                {step.text}
+              </ProcessStep>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="border-b border-border py-22">
+      <div class="container-page flex flex-col gap-14">
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] items-start gap-x-18 gap-y-10">
+          <h2 class="heading-section"><strong>Mit készíts elő</strong> a konzultációra?</h2>
+          <ul class="-mt-4">
+            {
+              checklist.map((item) => (
+                <li class="flex gap-3 border-b border-border py-4">
+                  <Dot class="mt-2.5 size-[0.4375rem]" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <Button href="/" dot>Vissza a főoldalra</Button>
+          <Button href="/tudastar" variant="secondary">Olvass a Tudástárban</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

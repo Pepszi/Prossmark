@@ -2,13 +2,14 @@
 interface Props {
   number: string;
   title: string;
+  headingLevel?: "h2" | "h3";
 }
 
-const { number, title } = Astro.props;
+const { number, title, headingLevel: Heading = "h3" } = Astro.props;
 ---
 
 <li class="flex min-w-0 flex-col gap-3 border-l border-border pr-5 pl-6">
   <p class="mb-3 text-[2rem] leading-none font-extrabold tracking-[-0.03em] text-accent">{number}</p>
-  <h3 class="heading-card">{title}</h3>
+  <Heading class="heading-card">{title}</Heading>
   <p class="text-pretty text-text-muted"><slot /></p>
 </li>

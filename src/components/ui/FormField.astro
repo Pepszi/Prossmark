@@ -1,0 +1,36 @@
+---
+// A labelled text input, textarea or select. Select options go in the default slot.
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"input">, "class"> {
+  label: string;
+  control?: "input" | "textarea" | "select";
+  rows?: number;
+  class?: string;
+}
+
+const { label, control = "input", class: className, ...attributes } = Astro.props;
+
+const box =
+  "block w-full rounded-[4px] border border-border bg-transparent px-4 py-3 text-[1rem] leading-6 font-normal text-text placeholder:text-text-muted";
+---
+
+<label class:list={["flex min-w-0 flex-col gap-1.5 text-[0.8125rem] leading-[1.125rem] font-semibold", className]}>
+  {label}{attributes.required && "*"}
+  {
+    control === "textarea" ? (
+      <textarea class:list={[box, "min-h-61 resize-y"]} {...(attributes as HTMLAttributes<"textarea">)} />
+    ) : control === "select" ? (
+      <span class="relative block">
+        <select class:list={[box, "appearance-none pr-11 text-ellipsis"]} {...(attributes as HTMLAttributes<"select">)}>
+          <slot />
+        </select>
+        <svg aria-hidden="true" width="14" height="8" viewBox="0 0 14 8" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 stroke-accent">
+          <path d="M1 1l6 6 6-6" />
+        </svg>
+      </span>
+    ) : (
+      <input class:list={[box, "text-ellipsis"]} {...attributes} />
+    )
+  }
+</label>

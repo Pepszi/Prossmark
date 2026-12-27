@@ -2,13 +2,16 @@
 import type { HTMLAttributes } from "astro/types";
 import Dot from "./Dot.astro";
 
-interface Props extends HTMLAttributes<"a"> {
-  href: string;
+interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  /** Without an href the component renders a native button. */
+  type?: "button" | "submit" | "reset";
   variant?: "primary" | "secondary";
   dot?: boolean;
 }
 
 const { variant = "primary", dot = false, class: className, ...attributes } = Astro.props;
+
+const Tag = attributes.href ? "a" : "button";
 
 const variants = {
   primary:
@@ -18,9 +21,9 @@ const variants = {
 };
 ---
 
-<a
+<Tag
   class:list={[
-    "inline-flex items-center justify-center gap-2.5 rounded-[4px] text-[1rem] leading-normal font-semibold whitespace-nowrap transition-shadow duration-300 ease-out motion-reduce:transition-none",
+    "inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-[4px] text-[1rem] leading-normal font-semibold whitespace-nowrap transition-shadow duration-300 ease-out motion-reduce:transition-none",
     variants[variant],
     { "pl-5": dot },
     className,
@@ -29,4 +32,4 @@ const variants = {
 >
   {dot && <Dot class="size-[0.5625rem]" />}
   <slot />
-</a>
+</Tag>

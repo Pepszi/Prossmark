@@ -1,0 +1,15 @@
+---
+// A checkbox with its label text in the default slot.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Omit<HTMLAttributes<"input">, "type" | "class">;
+---
+
+<label class="flex items-start gap-3 text-[1rem] leading-6 text-text-muted">
+  <input
+    type="checkbox"
+    class="mt-0.5 size-5 flex-none appearance-none rounded-[4px] border border-border checked:bg-accent checked:shadow-[inset_0_0_0_3px_var(--color-background)]"
+    {...Astro.props}
+  />
+  <span><slot /></span>
+</label>

@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/sections/Faq.astro";
+import Button from "../components/ui/Button.astro";
+import Checkbox from "../components/ui/Checkbox.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import FormField from "../components/ui/FormField.astro";
+import { contact, legalLinks } from "../data/navigation";
+import { plans } from "../data/pricing";
+
+const privacyHref = legalLinks.find(({ label }) => label === "Adatvédelmi tájékoztató")?.href ?? "#";
+
+// FormSubmit needs an absolute address to send the visitor back to.
+const thankYouUrl = new URL("/koszonjuk", Astro.site).href;
+
+const contactLinks = [
+  { label: "E-mail", text: contact.email, href: `mailto:${contact.email}` },
+  { label: "Telefon", text: contact.phone, href: contact.phoneHref },
+];
+
+const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6";
+---
+
+<Base
+  title="Kapcsolat"
+  description="Írj nekünk, és beszéljük át, milyen weboldalra van szüksége a cégednek. Munkanapokon még aznap válaszolunk."
+>
+  <main>
+    <section class="pt-16 pb-18">
+      <div class="container-page flex flex-col gap-6">
+        <Eyebrow dot={false} class="text-text-muted">Kapcsolat</Eyebrow>
+        <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-7">
+          <h1 class="max-w-[43.75rem] flex-[1_1_35rem] text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] text-balance max-md:basis-full max-md:text-[2.5rem]">
+            <strong class="font-extrabold">Beszéljük át,</strong> milyen weboldal kell neked
+          </h1>
+          <p class="max-w-[26.75rem] flex-[1_1_22.5rem] pb-1.5 text-pretty text-text-muted max-md:basis-full">
+            Írj nekünk, vagy foglalj egy rövid, ingyenes konzultációt. A beszélgetés nem kötelez semmire. Munkanapokon
+            még aznap válaszolunk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border pb-22">
+      <div class="container-page grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-start gap-8 max-lg:grid-cols-1">
+        <form
+          action={`https://formsubmit.co/${contact.email}`}
+          method="POST"
+          class="flex min-w-0 flex-col gap-6 rounded-[4px] border border-border-strong p-10 max-sm:p-6"
+        >
+          <input type="hidden" name="_subject" value="Új érdeklődés a prossmark.hu oldalról" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value={thankYouUrl} />
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <h2 class="heading-card mb-2 text-[1.625rem]">Érdeklődés küldése</h2>
+          <div class={row}>
+            <FormField label="Név" type="text" name="Név" autocomplete="name" required />
+            <FormField label="Cégnév" type="text" name="Cégnév" autocomplete="organization" />
+            <FormField label="E-mail cím" type="email" name="email" autocomplete="email" required />
+            <FormField label="Telefonszám" type="tel" name="Telefonszám" autocomplete="tel" />
+          </div>
+          <div class={row}>
+            <FormField label="Mivel foglalkozik a céged?" type="text" name="Tevékenység" placeholder="pl. fogorvosi rendelő, étterem" required />
+            <FormField label="Melyik csomag érdekel?" control="select" name="Csomag">
+              <option class="bg-background">Még nem tudom</option>
+              {plans.map((plan) => <option class="bg-background">{`${plan.name} – ${plan.price} / hó + ÁFA`}</option>)}
+            </FormField>
+          </div>
+          <FormField label="Van már weboldalad?" type="text" inputmode="url" name="Weboldal" autocomplete="url" placeholder="ha igen, add meg a címét" />
+          <FormField label="Üzenet" control="textarea" name="Üzenet" rows={5} placeholder="Mire lenne szükséged? Milyen funkciók kellenének?" />
+          <Checkbox name="Adatvédelmi tájékoztató" value="Elfogadva" required>
+            Elolvastam és elfogadom az <a href={privacyHref} class="font-semibold text-text"><span class="link-underline">Adatvédelmi tájékoztatót</span></a>.*
+          </Checkbox>
+          <Button type="submit" dot class="mt-2 self-start max-sm:self-stretch">Érdeklődés elküldése</Button>
+        </form>
+
+        <aside class="flex min-w-0 flex-col gap-3 rounded-[4px] border border-border px-10 py-8 max-sm:px-6">
+          <h2 class="heading-card">Elérhetőségek</h2>
+          {
+            contactLinks.map(({ label, text, href }) => (
+              <p class="text-text-muted">
+                <strong class="font-semibold text-text">{label}:</strong>{" "}
+                <a href={href}><span class="link-underline [--underline-rest:transparent]">{text}</span></a>
+              </p>
+            ))
+          }
+        </aside>
+      </div>
+    </section>
+
+    <Faq />
+  </main>
+</Base>

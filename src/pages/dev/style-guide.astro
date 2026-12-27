@@ -1,6 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/ui/Button.astro";
+import Checkbox from "../../components/ui/Checkbox.astro";
+import FormField from "../../components/ui/FormField.astro";
 import Dot from "../../components/ui/Dot.astro";
 import Eyebrow from "../../components/ui/Eyebrow.astro";
 import PricingCard from "../../components/ui/PricingCard.astro";
@@ -79,6 +81,28 @@ const groups = [
         <Button href="#" dot>Primary with dot</Button>
         <Button href="#" variant="secondary">Secondary</Button>
         <Button href="#" variant="secondary" dot>Secondary with dot</Button>
+        <Button type="submit" dot>Form submit button</Button>
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Form field</h2>
+      <div class="grid max-w-[30rem] gap-4">
+        <FormField label="Text input" type="text" placeholder="Placeholder" />
+        <FormField label="Required input" type="email" required />
+        <FormField label="Select" control="select">
+          <option class="bg-background">First option</option>
+          <option class="bg-background">Second option</option>
+        </FormField>
+        <FormField label="Textarea" control="textarea" rows={5} placeholder="Placeholder" />
+      </div>
+    </section>
+
+    <section class="container-page border-t border-border py-8">
+      <h2 class="heading-card mb-4">Checkbox</h2>
+      <div class="flex flex-col gap-3">
+        <Checkbox>Unchecked</Checkbox>
+        <Checkbox checked>Checked</Checkbox>
       </div>
     </section>
 
