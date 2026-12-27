@@ -20,6 +20,9 @@ const { title, description, noindex = false, bare = false } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Prossmark</title>
+    <link rel="icon" type="image/png" sizes="1080x1080" href="/global/favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/global/favicon.svg" />
+    <link rel="apple-touch-icon" href="/global/favicon.png" />
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
   </head>
