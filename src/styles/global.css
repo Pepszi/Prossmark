@@ -47,6 +47,7 @@
   --color-button-shade: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
   --color-icon-surface: var(--color-teal-900);
   --color-icon: var(--color-gray-50);
+  --color-icon-border: color-mix(in srgb, var(--color-white) 18%, transparent);
 }
 
 /* Dark theme follows the system setting. .theme-inverse marks the contrasting

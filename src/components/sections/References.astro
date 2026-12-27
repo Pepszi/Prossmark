@@ -3,9 +3,16 @@ import { projects } from "../../data/projects";
 import ProjectCard from "../ui/ProjectCard.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import TextLink from "../ui/TextLink.astro";
+
+interface Props {
+  /** Set to false where the section follows another contrasting band. */
+  inverse?: boolean;
+}
+
+const { inverse = true } = Astro.props;
 ---
 
-<section class="theme-inverse py-22">
+<section class:list={["py-22", inverse ? "theme-inverse" : "border-b border-border"]}>
   <div class="container-page flex flex-col gap-14">
     <div class="flex flex-wrap items-end justify-between gap-8">
       <SectionHeading eyebrow="Referenciák">

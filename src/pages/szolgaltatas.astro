@@ -1,0 +1,180 @@
+---
+import Base from "../layouts/Base.astro";
+import CallToAction from "../components/sections/CallToAction.astro";
+import Faq from "../components/sections/Faq.astro";
+import References from "../components/sections/References.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import ProcessStep from "../components/ui/ProcessStep.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TextLink from "../components/ui/TextLink.astro";
+
+// Each icon is a stroked outline plus accent dots, drawn on a 64×64 rounded square.
+const included = [
+  {
+    title: "Tárhely",
+    text: "Gyors, megbízható tárhelyen fut az oldalad. Nem kell szolgáltatót keresned és külön fizetned.",
+    outline: "M19 15h26a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zM19 34h26a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zM34 22.5h8M34 41.5h8",
+    dots: [[23.5, 22.5, 3.5], [23.5, 41.5, 3.5]],
+  },
+  {
+    title: "Biztonság és SSL",
+    text: "SSL-tanúsítvány, védelem a támadások ellen, és rendszeresen ránézünk az oldaladra, hogy minden rendben működjön.",
+    outline: "M21 28h22a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V33a5 5 0 0 1 5-5zM23 28v-5a9 9 0 0 1 18 0v5",
+    dots: [[32, 39, 5]],
+  },
+  {
+    title: "Biztonsági mentések",
+    text: "Rendszeresen mentjük az oldalt, így baj esetén gyorsan visszaállítható.",
+    outline: "M16 19a16 5.5 0 1 0 32 0a16 5.5 0 1 0-32 0M16 19v26c0 3 7.2 5.5 16 5.5s16-2.5 16-5.5V19",
+    dots: [[32, 37, 6]],
+  },
+  {
+    title: "Karbantartás és frissítések",
+    text: "A rendszert és a felhasznált eszközöket mi frissítjük, hogy minden hibátlanul és biztonságosan működjön.",
+    outline: "M47.5 27a16.5 16.5 0 0 0-29.5-3.5M16.5 37a16.5 16.5 0 0 0 29.5 3.5M17 14.5v9.5h9.5M47 49.5V40h-9.5",
+    dots: [[32, 32, 6]],
+  },
+  {
+    title: "Szövegírás és személyre szabás",
+    text: "Megírjuk az oldal szövegeit, és a cégedhez igazítjuk a felépítést és a megjelenést.",
+    outline: "M16 46l2.5-10.5L37 17a4.5 4.5 0 0 1 6.5 0l1.5 1.5a4.5 4.5 0 0 1 0 6.5L26.5 43.5z",
+    dots: [[43, 44, 5]],
+  },
+  {
+    title: "Módosítások és támogatás",
+    text: "Ha valamit változtatnál, szólsz, és mi megcsináljuk a havi kereten belül. Kérdésed van? Írj, és hamar válaszolunk.",
+    outline: "M19 15h26a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H31l-9 8v-8h-3a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4z",
+    dots: [[25.5, 28, 4.5], [38.5, 28, 4.5]],
+  },
+];
+
+const industries = [
+  { image: "dentist", alt: "Fogorvosi kezelőszék világos rendelőben", title: "Fogorvos, egészségügy", text: "Online időpontfoglaló, kezelések és árak, csapatbemutató.", plan: "PLUS-tól" },
+  { image: "accountant", alt: "Számológép és jegyzetek egy íróasztalon", title: "Könyvelő, ügyvéd, tanácsadó", text: "Szakterületek, bemutatkozás, konzultációkérés űrlapon.", plan: "START-tól" },
+  { image: "restaurant", alt: "Megterített asztal egy étteremben", title: "Étterem, kávézó", text: "Étlap, nyitvatartás, asztalfoglalás, térkép.", plan: "PLUS-tól" },
+  { image: "clinic", alt: "Világos klinikai folyosó várószékekkel", title: "Magánklinika, több telephely", text: "Sok oldal szakrendelésenként, online időpontfoglaló, konverziómérés.", plan: "PRO" },
+  { image: "contractor", alt: "Faipari kéziszerszámok a műhely falán", title: "Kivitelező, szakiparos", text: "Árkalkulátor, ajánlatkérés, elvégzett munkák galériája, kiszállási terület.", plan: "PLUS-tól" },
+  { image: "local-shop", alt: "Növényekkel díszített kis üzlet bejárata", title: "Helyi üzlet, bolt", text: "Termékkör, nyitvatartás, térkép és elérhetőség.", plan: "START-tól" },
+  { image: "beauty-salon", alt: "Fodrászszék egy világos szalonban", title: "Szépségszalon", text: "Szolgáltatások és árlista, online időpontfoglalás.", plan: "PLUS-tól" },
+  { image: "language-school", alt: "Napfényes tanterem fapadokkal", title: "Nyelviskola, oktatóközpont", text: "Kurzusok külön oldalakon, tandíjkalkulátor, jelentkezés, konverziómérés.", plan: "PRO" },
+  { image: "accommodation", alt: "Szállodai szoba bevetett ággyal", title: "Szálláshely", text: "Szobák bemutatása, foglalási érdeklődés, programajánló blog.", plan: "PLUS-tól" },
+  { image: "photographer", alt: "Fényképezőgép egy asztalon", title: "Fotós, rendezvényszervező", text: "Portfólió, csomagajánlatok, ajánlatkérés űrlapon.", plan: "START-tól" },
+  { image: "car-service", alt: "Autószerelő műhely emelőkkel", title: "Autószerviz, műhely", text: "Szolgáltatások és árak, online időpontfoglalás, térkép.", plan: "PLUS-tól" },
+  { image: "real-estate", alt: "Lakáskulcs házikó alakú kulcstartóval", title: "Ingatlaniroda", text: "Ingatlanok külön oldalakon, hitelkalkulátor, érdeklődés, konverziómérés.", plan: "PRO" },
+];
+
+const tasks = [
+  { title: "Egy konzultáció", text: "Átbeszéljük, mire van szükséged, és kiválasztjuk a cégedhez illő csomagot." },
+  { title: "Pár adat a cégedről", text: "Elküldöd a logódat, a képeidet és amit a cégedről tudni érdemes. A szövegeket mi írjuk meg." },
+  { title: "Szólsz, ha változtatnál", text: "Megírod, mit szeretnél másképp, és mi elvégezzük a havi kereten belül." },
+];
+
+const columns =
+  "-ml-[1.5625rem] grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] [clip-path:inset(0_0_0_1.5625rem)]";
+---
+
+<Base
+  title="Szolgáltatás"
+  description="Tárhely, biztonság, mentések, frissítések, szövegírás és módosítások: minden, ami a havidíjas weboldaladhoz kell."
+>
+  <main>
+    <section class="pt-16 pb-22">
+      <div class="container-page flex flex-col gap-6">
+        <Eyebrow dot={false} class="text-text-muted">Szolgáltatás</Eyebrow>
+        <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-7">
+          <h1 class="max-w-[43.75rem] flex-[1_1_35rem] text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] text-balance max-md:text-[2.5rem]">
+            <strong class="font-extrabold">Kész, működő weboldal</strong> – és folyamatos figyelem
+          </h1>
+          <p class="max-w-[26.75rem] flex-[1_1_22.5rem] pb-1.5 text-pretty text-text-muted">
+            A havidíj nem csak az oldal elkészítését fedezi. Benne van minden, ami ahhoz kell, hogy az oldalad évek múlva
+            is gyors, biztonságos és naprakész legyen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="theme-inverse py-22">
+      <div class="container-page flex flex-col gap-14">
+        <h2 class="heading-section"><strong>Ami minden csomagban</strong> benne van</h2>
+        <ul class:list={[columns, "gap-y-14"]}>
+          {
+            included.map((item) => (
+              <li class="flex min-w-0 flex-col gap-3 border-l border-border pr-8 pl-6">
+                <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" class="mb-3 flex-none">
+                  <rect x="0.5" y="0.5" width="63" height="63" rx="15" class="fill-icon-surface stroke-icon-border" />
+                  <path d={item.outline} fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="stroke-icon" />
+                  {item.dots.map(([cx, cy, r]) => (
+                    <circle cx={cx} cy={cy} r={r} class="fill-accent" />
+                  ))}
+                </svg>
+                <h3 class="heading-card">{item.title}</h3>
+                <p class="text-pretty text-text-muted">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="py-22">
+      <div class="container-page flex flex-col gap-14">
+        <SectionHeading eyebrow="A cégedre szabva" class="max-w-[47.5rem]">
+          <Fragment slot="title"><strong>Olyan weboldalt készítünk,</strong> amilyet a te ügyfeleid keresnek</Fragment>
+          Nem egy sablont töltünk ki a neveddel. Azt építjük be, ami a te ügyfeleidnek kényelmes, és neked munkát spórol.
+        </SectionHeading>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,21.25rem),1fr))] gap-x-8 gap-y-12">
+          {
+            industries.map((industry) => (
+              <article class="flex min-w-0 flex-col items-start gap-2">
+                <img
+                  src={`/services/${industry.image}.jpg`}
+                  width="640"
+                  height="320"
+                  alt={industry.alt}
+                  loading="lazy"
+                  class="mb-3 aspect-2/1 w-full rounded-[4px] object-cover"
+                />
+                <h3 class="heading-card">{industry.title}</h3>
+                <p class="text-pretty text-text-muted">{industry.text}</p>
+                <span class="mt-1.5 rounded-[4px] bg-tint px-2.5 py-1 text-[0.8125rem] leading-[1.125rem] font-semibold">
+                  {industry.plan}
+                </span>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="theme-inverse py-22">
+      <div class="container-page flex flex-col gap-14">
+        <SectionHeading eyebrow="Egyszerű és átlátható">
+          <Fragment slot="title"><strong>Neked ennyi</strong> a dolgod</Fragment>
+          Három dolog, és a többit mi intézzük.
+        </SectionHeading>
+        <ol class:list={[columns, "gap-y-10"]}>
+          {
+            tasks.map((task, index) => (
+              <ProcessStep number={String(index + 1).padStart(2, "0")} title={task.title}>
+                {task.text}
+              </ProcessStep>
+            ))
+          }
+        </ol>
+        <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 border-t border-border pt-8">
+          <p class="max-w-[47.5rem] flex-[1_1_30rem] text-pretty text-text-muted">
+            <strong class="font-semibold text-text">Mi nincs a havidíjban?</strong> Extra oldal a csomagkereten túl: +2 500
+            Ft + ÁFA / hó / oldal. A havi kereten túli egyedi fejlesztés: az aktuális óradíjunkon.
+          </p>
+          <TextLink href="/arak">Csomagok összehasonlítása</TextLink>
+        </div>
+      </div>
+    </section>
+
+    <References inverse={false} />
+    <Faq />
+    <CallToAction>
+      <Fragment slot="title"><strong>Beszéljük át,</strong> mire van szüksége a cégednek</Fragment>
+    </CallToAction>
+  </main>
+</Base>
