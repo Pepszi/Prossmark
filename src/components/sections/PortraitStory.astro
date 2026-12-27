@@ -13,7 +13,7 @@ const stats = [
 ];
 ---
 
-<div data-portrait-story>
+<div data-portrait-story class="relative">
   <section class="border-b border-border pt-16 pb-22">
     <div class="container-page flex flex-col items-center gap-6 text-center">
       <Eyebrow dot={false} class="text-text-muted">Rólunk</Eyebrow>
@@ -83,6 +83,8 @@ const stats = [
       </div>
     </div>
   </section>
+
+  <canvas data-dot-field aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 size-full text-text"></canvas>
 </div>
 
 <style>
@@ -96,6 +98,7 @@ const stats = [
 </style>
 
 <script>
-  // Moves the portrait from the hero into the profile section while the page scrolls.
+  // Moves the portrait into the profile section on scroll and runs the dot field over both sections.
   import "../../scripts/portrait-story";
+  import "../../scripts/dot-field";
 </script>
