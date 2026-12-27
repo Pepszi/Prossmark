@@ -40,6 +40,7 @@ if (root) {
     frame.style.transform = `translate(${path.x * progress}px, ${path.y * progress}px) scale(${scale})`;
     frame.style.borderRadius = `${4 / scale}px`;
     show(frameAt(progress));
+    root.toggleAttribute("data-portrait-arrived", progress >= 0.75);
     const reveal = clamp((progress - 0.7) / 0.2);
     text.style.opacity = String(reveal);
     text.style.transform = `translateY(${16 * (1 - reveal)}px)`;
@@ -55,6 +56,7 @@ if (root) {
       text.removeAttribute("style");
       still.removeAttribute("style");
       show(0);
+      root.removeAttribute("data-portrait-arrived");
       return;
     }
     const from = start.getBoundingClientRect();

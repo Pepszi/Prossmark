@@ -7,8 +7,12 @@ const srcset = (base: string) => `${base}-480.webp 480w, ${base}-800.webp 800w, 
 const sizes = "(min-width: 64.5rem) 35.25rem, (min-width: 30rem) 27.5rem, 100vw";
 
 // The photos are cut off at the thighs, so their lower edge fades and blurs away.
-const fade = "mask-b-from-76% mask-b-to-99%";
-const blur = "pointer-events-none absolute inset-x-0 bottom-0 h-[22%] mask-t-from-25% backdrop-blur-[4px]";
+const fade = "mask-no-repeat mask-b-from-76% mask-b-to-97% [clip-path:inset(0_0_1%_0)]";
+const blur = "pointer-events-none absolute inset-x-0 bottom-[2%] h-[20%] mask-t-from-25% backdrop-blur-[4px]";
+
+// A large brand dot behind the shoulders: it drifts towards the mouse and turns white once the portrait arrives.
+const dot =
+  "absolute top-[10%] left-1/2 aspect-square w-[66%] translate-x-[calc(-50%+var(--dot-x,0px))] translate-y-[var(--dot-y,0px)] rounded-full bg-accent transition-[translate,background-color] duration-700 ease-out [[data-portrait-arrived]_&]:bg-portrait-dot-arrived";
 
 const stats = [
   { value: "7 év", label: "tapasztalat weboldalak készítésében" },
@@ -29,6 +33,7 @@ const stats = [
           data-portrait-frame
           class:list={["absolute top-0 left-0 z-10 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px]", fade]}
         >
+          <span aria-hidden="true" class={dot}></span>
           {
             frames.map((base, index) => (
               <img
@@ -55,6 +60,7 @@ const stats = [
     <div class="container-page grid grid-cols-2 items-center gap-x-18 gap-y-14 max-[64.5rem]:grid-cols-1">
       <div data-portrait-end class="w-full max-[64.5rem]:max-w-[27.5rem] max-[64.5rem]:justify-self-center">
         <div data-portrait-static class:list={["relative aspect-[4/5] w-full overflow-hidden rounded-[4px]", fade]}>
+          <span aria-hidden="true" class:list={[dot, "motion-reduce:bg-portrait-dot-arrived"]}></span>
           <img
             src={`${frames[7]}-800.webp`}
             srcset={srcset(frames[7])}
@@ -63,7 +69,7 @@ const stats = [
             height="1500"
             alt="Madácsi Péter karba tett kézzel"
             fetchpriority="low"
-            class="size-full object-cover"
+            class="relative size-full object-cover"
           />
           <div aria-hidden="true" class={blur}></div>
         </div>
@@ -105,7 +111,8 @@ const stats = [
 </style>
 
 <script>
-  // Moves the portrait into the profile section on scroll and runs the dot field over both sections.
+  // Moves the portrait into the profile section on scroll and runs the dot effects around it.
   import "../../scripts/portrait-story";
   import "../../scripts/dot-field";
+  import "../../scripts/portrait-dot";
 </script>
