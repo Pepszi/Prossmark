@@ -23,5 +23,7 @@ const { name, description, image, imageAlt, href } = Astro.props;
   />
   <h3 class="heading-card text-[1.625rem]">{name}</h3>
   <p class="text-pretty text-text-muted">{description}</p>
-  <TextLink href={href} class="mt-auto">Oldal megtekintése</TextLink>
+  <TextLink href={href} target="_blank" rel="noopener" class="mt-auto">
+    Oldal megtekintése<span class="sr-only"> (új lapon nyílik meg)</span>
+  </TextLink>
 </article>
