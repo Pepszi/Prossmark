@@ -8,14 +8,17 @@ if (root) {
   const frame = find("frame");
   const still = find("static");
   const text = find("text");
+  const zoom = find("zoom");
   const images = [...frame.querySelectorAll("img")];
   // Must match the media query that hides the static photo and the text in PortraitStory.astro.
   const motion = window.matchMedia("(scripting: enabled) and (prefers-reduced-motion: no-preference)");
 
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
+  // How far the opening view is zoomed in; must match the CSS in PortraitStory.astro.
+  const openingZoom = 1.5;
   let shown = 0;
   let pending = 0;
-  let path = { x: 0, y: 0, scale: 1, distance: 1 };
+  let path = { x: 0, y: 0, from: 1, to: 1, distance: 1 };
 
   const show = (index: number) => {
     // Keep the previous photo until the next one has arrived, so the frame never blinks.
@@ -36,9 +39,10 @@ if (root) {
     pending = 0;
     if (!motion.matches) return;
     const progress = clamp(window.scrollY / path.distance);
-    const scale = path.scale + (1 - path.scale) * progress;
+    const scale = path.from + (path.to - path.from) * progress;
     frame.style.transform = `translate(${path.x * progress}px, ${path.y * progress}px) scale(${scale})`;
     frame.style.borderRadius = `${4 / scale}px`;
+    zoom.style.transform = `scale(${openingZoom + (1 - openingZoom) * progress})`;
     show(frameAt(progress));
     const reveal = clamp((progress - 0.7) / 0.2);
     text.style.opacity = String(reveal);
@@ -54,18 +58,22 @@ if (root) {
       frame.removeAttribute("style");
       text.removeAttribute("style");
       still.removeAttribute("style");
+      zoom.removeAttribute("style");
       show(0);
       return;
     }
     const from = start.getBoundingClientRect();
     const to = end.getBoundingClientRect();
-    frame.style.width = `${to.width}px`;
+    // Laid out at the larger of the two sizes and only ever scaled down, so it stays sharp.
+    const width = Math.max(from.width, to.width);
+    frame.style.width = `${width}px`;
     // The trip ends when the target slot is centred on screen, about one screen of scrolling.
     const centred = to.top + window.scrollY + to.height / 2 - window.innerHeight / 2;
     path = {
       x: to.left - from.left,
+      from: from.width / width,
       y: to.top - from.top,
-      scale: from.width / to.width,
+      to: to.width / width,
       distance: Math.max(centred, window.innerHeight / 2),
     };
     render();
