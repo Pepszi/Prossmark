@@ -18,11 +18,11 @@ export const footerLinks: NavLink[] = [
   { label: "Kapcsolat", href: "/kapcsolat" },
 ];
 
-// The legal pages are not designed yet, so these point nowhere for now.
+// The legal pages are not designed yet and hold placeholder text for now.
 export const legalLinks: NavLink[] = [
-  { label: "ÁSZF", href: "#" },
-  { label: "Adatvédelmi tájékoztató", href: "#" },
-  { label: "Impresszum", href: "#" },
+  { label: "ÁSZF", href: "/aszf" },
+  { label: "Adatvédelmi tájékoztató", href: "/adatvedelmi-tajekoztato" },
+  { label: "Impresszum", href: "/impresszum" },
 ];
 
 export const contact = {

@@ -1,0 +1,26 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Base title={title} noindex>
+  <main>
+    <section class="border-b border-border pt-16 pb-22">
+      <div class="container-page">
+        <div class="flex max-w-[43.75rem] flex-col gap-8">
+          <h1 class="text-[3.75rem] leading-[1.05] font-extrabold tracking-[-0.04em] text-balance wrap-break-word hyphens-auto max-md:text-[2.5rem]">
+            {title}
+          </h1>
+          <div class="flex flex-col gap-4 text-pretty text-text-muted [&_h2]:heading-card [&_h2]:mt-4 [&_h2]:text-text">
+            <slot />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
