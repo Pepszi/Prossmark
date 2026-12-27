@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import ProjectCard from "../components/ui/ProjectCard.astro";
+import { projects } from "../data/projects";
+---
+
+<Base
+  title="Referenciák"
+  description="Néhány weboldal, amit elkészítettünk: filmstúdió, szépségszalon, befektetési cég és technológiai vállalkozások oldalai."
+>
+  <main>
+    <section class="pt-16 pb-18">
+      <div class="container-page flex flex-col gap-6">
+        <Eyebrow dot={false} class="text-text-muted">Referenciák</Eyebrow>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] items-end gap-x-8 gap-y-7">
+          <h1 class="text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] text-balance max-md:text-[2.5rem]">
+            <strong class="font-extrabold">Weboldalak,</strong> amiket elkészítettünk
+          </h1>
+          <p class="max-w-[26.75rem] pb-1.5 text-pretty text-text-muted">
+            Néhány oldal az elmúlt évekből: filmstúdió, szépségszalon, befektetési cég és technológiai vállalkozások.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border pb-26">
+      <div class="container-page grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] gap-x-8 gap-y-16">
+        {projects.map((project) => <ProjectCard {...project} headingLevel="h2" />)}
+        <article class="theme-inverse flex min-w-0 flex-col items-start gap-6 overflow-hidden rounded-[4px] px-12 pt-12 max-sm:px-6 max-sm:pt-8">
+          <h2 class="heading-section"><strong>Ez lehetne</strong> a te weboldalad is</h2>
+          <p class="max-w-[26.25rem] text-pretty text-text-muted">
+            Beszéljük át, mire van szükséged, és melyik csomag illik a cégedhez.
+          </p>
+          <Button href="/kapcsolat" dot class="max-sm:whitespace-normal">Ingyenes konzultációt kérek</Button>
+          <div aria-hidden="true" class="mt-auto flex h-22 gap-6 self-end overflow-hidden">
+            <span class="block size-31 flex-none rounded-full bg-accent"></span>
+            <span class="block size-31 flex-none rounded-full bg-accent"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</Base>

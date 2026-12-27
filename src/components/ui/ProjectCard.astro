@@ -7,9 +7,11 @@ interface Props {
   image: string;
   imageAlt: string;
   href: string;
+  /** Use h2 where no section heading precedes the cards. */
+  headingLevel?: "h2" | "h3";
 }
 
-const { name, description, image, imageAlt, href } = Astro.props;
+const { name, description, image, imageAlt, href, headingLevel: Heading = "h3" } = Astro.props;
 ---
 
 <article class="flex flex-col items-start gap-3">
@@ -21,7 +23,7 @@ const { name, description, image, imageAlt, href } = Astro.props;
     loading="lazy"
     class="mb-3 aspect-[16/10] w-full rounded-[4px] border border-border object-cover object-top"
   />
-  <h3 class="heading-card text-[1.625rem]">{name}</h3>
+  <Heading class="heading-card text-[1.625rem]">{name}</Heading>
   <p class="text-pretty text-text-muted">{description}</p>
   <TextLink href={href} target="_blank" rel="noopener" class="mt-auto">
     Oldal megtekintése<span class="sr-only"> (új lapon nyílik meg)</span>
