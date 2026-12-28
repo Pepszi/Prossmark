@@ -22,9 +22,10 @@ export const projects = [
     name: "elero",
     description:
       "Német árnyékolómotorok és vezérlések magyar weboldala, termékekkel, referenciákkal és videókkal.",
-    image: "/references/elero",
+    image: "/global/projects/elero",
     imageAlt: "Az elero weboldalának képernyőképe",
     href: "https://elero-motor.hu/",
+    featured: true,
   },
   {
     name: "Gaston Studio",

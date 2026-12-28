@@ -10,16 +10,28 @@ interface Props {
   href: string;
   /** Use h2 where no section heading precedes the cards. */
   headingLevel?: "h2" | "h3";
+  /** Image sizes; the default fits a two-column grid. */
+  sizes?: string;
+  class?: string;
 }
 
-const { name, description, image, imageAlt, href, headingLevel: Heading = "h3" } = Astro.props;
+const {
+  name,
+  description,
+  image,
+  imageAlt,
+  href,
+  headingLevel: Heading = "h3",
+  sizes = "(min-width: 80rem) 37rem, 100vw",
+  class: className,
+} = Astro.props;
 ---
 
-<article class="flex flex-col items-start gap-3">
+<article class:list={["flex flex-col items-start gap-3", className]}>
   <img
     src={`${image}-1280.webp`}
     srcset={`${image}-800.webp 800w, ${image}-1280.webp 1280w`}
-    sizes="(min-width: 80rem) 37rem, 100vw"
+    sizes={sizes}
     alt={imageAlt}
     width="1280"
     height="800"

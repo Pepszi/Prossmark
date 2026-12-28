@@ -13,15 +13,27 @@ const { inverse = true } = Astro.props;
 ---
 
 <section class:list={["py-22", inverse ? "theme-inverse" : "border-b border-border"]}>
-  <div class="container-page flex flex-col gap-14">
+  <div class="container-page flex flex-col gap-14 max-md:gap-8">
     <div class="flex flex-wrap items-end justify-between gap-8">
       <SectionHeading eyebrow="Referenciák">
         <Fragment slot="title"><strong>Néhány oldal,</strong> amit elkészítettünk</Fragment>
       </SectionHeading>
-      <TextLink href="/referenciak">Összes referencia</TextLink>
+      <TextLink href="/referenciak" class="max-md:hidden">Összes referencia</TextLink>
     </div>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,27.5rem),1fr))] gap-x-8 gap-y-12">
-      {projects.filter((project) => project.featured).map((project) => <ProjectCard {...project} />)}
+    {/* Below md the cards scroll sideways, bleeding to the screen edges. */}
+    <div class="relative grid grid-cols-3 [scrollbar-color:var(--color-border)_transparent] gap-x-8 max-lg:gap-x-5 max-md:-mx-10 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-10 max-md:overflow-x-auto max-md:px-10 max-md:py-1 max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5">
+      {
+        projects
+          .filter((project) => project.featured)
+          .map((project) => (
+            <ProjectCard
+              {...project}
+              sizes="(min-width: 80rem) 23rem, (min-width: 48rem) 33vw, 80vw"
+              class="max-md:w-[80%] max-md:shrink-0 max-md:snap-start"
+            />
+          ))
+      }
     </div>
+    <TextLink href="/referenciak" class="self-start md:hidden">Összes referencia</TextLink>
   </div>
 </section>
