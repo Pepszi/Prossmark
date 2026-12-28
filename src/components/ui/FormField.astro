@@ -19,7 +19,7 @@ const box =
   {label}{attributes.required && "*"}
   {
     control === "textarea" ? (
-      <textarea class:list={[box, "min-h-61 resize-y"]} {...(attributes as HTMLAttributes<"textarea">)} />
+      <textarea class:list={[box, "min-h-61 grow resize-y"]} {...(attributes as HTMLAttributes<"textarea">)} />
     ) : control === "select" ? (
       <span class="relative block">
         <select class:list={[box, "appearance-none pr-11 text-ellipsis"]} {...(attributes as HTMLAttributes<"select">)}>

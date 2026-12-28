@@ -36,6 +36,7 @@
   --color-background: var(--color-gray-50);
   --color-surface-raised: var(--color-white);
   --color-overlay: color-mix(in srgb, var(--color-teal-900) 45%, transparent);
+  --color-overlay-strong: color-mix(in srgb, var(--color-teal-900) 80%, transparent);
   --color-text: var(--color-teal-900);
   --color-text-muted: var(--color-teal-700);
   --color-logo: var(--color-teal-900);
@@ -46,6 +47,7 @@
   --color-tint: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
   --color-button-highlight: color-mix(in srgb, var(--color-white) 26%, transparent);
   --color-button-shade: color-mix(in srgb, var(--color-teal-900) 7%, transparent);
+  --color-embed-surface: var(--color-white);
   --color-icon-surface: var(--color-teal-900);
   --color-icon: var(--color-gray-50);
   --color-icon-on-accent: var(--color-teal-900);
@@ -62,6 +64,7 @@
       --color-background: var(--color-teal-900);
       --color-surface-raised: color-mix(in srgb, var(--color-white) 9%, var(--color-teal-900));
       --color-overlay: color-mix(in srgb, var(--color-teal-900) 75%, transparent);
+      --color-overlay-strong: color-mix(in srgb, var(--color-teal-900) 92%, transparent);
       --color-text: var(--color-gray-50);
       --color-text-muted: var(--color-teal-200);
       --color-logo: var(--color-white);
@@ -201,6 +204,32 @@
     }
     to {
       transform: scaleX(1);
+    }
+  }
+}
+
+/* Google's booking popup. Its own stylesheet is unlayered, hence the !important. */
+@layer components {
+  .booking-popup {
+    background-color: var(--color-overlay-strong) !important;
+    & iframe {
+      border-radius: 4px !important;
+      background-color: var(--color-embed-surface) !important;
+      color-scheme: light;
+    }
+    & button {
+      border-radius: 4px !important;
+      cursor: pointer;
+    }
+    & button div {
+      font-family: var(--font-sans) !important;
+    }
+    @media (width < 48rem) {
+      padding: 4.5rem 1.25rem 1.25rem !important;
+      & button {
+        top: 1.125rem !important;
+        right: 1.25rem !important;
+      }
     }
   }
 }
