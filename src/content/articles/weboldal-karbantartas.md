@@ -13,7 +13,7 @@ faq:
   - question: "Mit tartalmaz a weboldal karbantartás?"
     answer: "Jellemzően a rendszer és a bővítmények frissítését, rendszeres mentést, az elérhetőség figyelését, biztonsági ellenőrzést és hibajavítást. Hogy a tartalmi módosítás benne van-e, az szolgáltatónként eltér."
   - question: "Mennyibe kerül?"
-    answer: "Az alap csomagok nagyjából havi 10 000–20 000 Ft-ba, a bővebbek 20 000–50 000 Ft-ba kerülnek; a forrás nem jelöli, hogy ezek ÁFÁ-val értendők-e. Nálunk a karbantartás a havidíj része: a csomagok 14 900 Ft + ÁFA / hó ártól indulnak."
+    answer: "Az alap csomagok nagyjából havi 10 000–20 000 Ft-ba, a bővebbek 20 000–50 000 Ft-ba kerülnek. Nálunk a karbantartás a havidíj része: a csomagok 14 900 Ft + ÁFA / hó ártól indulnak."
   - question: "Mi kerüljön a karbantartási szerződésbe?"
     answer: "Az elvégzett feladatok és gyakoriságuk, a mentések rendje, a hibajavítás vállalt határideje, a havi módosítási keret, a kereten felüli díj, a hozzáférések és a felmondás feltételei."
   - question: "Milyen gyakran kell frissíteni a weboldalt?"
@@ -36,11 +36,11 @@ related:
 
 ## **Mennyibe kerül** havonta?
 
-A piacon egy alap karbantartási csomag nagyjából havi 10 000–20 000 Ft, a tartalmi módosítást és gyorsabb hibajavítást is kínáló bővebb csomag 20 000–50 000 Ft. A forrás nem jelöli, hogy az árak tartalmazzák-e az ÁFÁ-t.
+A piacon egy alap karbantartási csomag nagyjából havi 10 000–20 000 Ft, a tartalmi módosítást és gyorsabb hibajavítást is kínáló bővebb csomag 20 000–50 000 Ft.
 
 Nálunk nem kell külön karbantartást venned, a [csomagok havidíja](/arak) tartalmazza a tárhellyel együtt.
 
-<p class="note"><strong>Forrás:</strong> <a href="https://huszarrichard.hu/weboldal-karbantartas/">Huszár Richárd – Weboldal karbantartás</a></p>
+<p class="note"><strong>Forrás:</strong> <a href="https://huszarrichard.hu/weboldal-karbantartas/" target="_blank" rel="noopener">Huszár Richárd – Weboldal karbantartás</a></p>
 
 ## **Mi kerüljön** a szerződésbe?
 

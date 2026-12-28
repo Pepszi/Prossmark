@@ -8,7 +8,7 @@ heading:
   rest: "a ChatGPT-ben és a Google AI-ban?"
 order: 5
 publishDate: 2026-12-28
-summary: "Az AI-keresők a weben elérhető oldalakból dolgoznak. Engedd be a keresőrobotjaikat, legyen az oldalad indexelhető, és írj érthető, pontos tartalmat. A megjelenést senki nem tudja garantálni."
+summary: "Az AI-keresők a weben elérhető weboldalakból dolgoznak. Engedd be a keresőrobotjaikat, legyen az oldalad indexelhető, és írj érthető, pontos tartalmat. A megjelenést viszont senki nem tudja garantálni."
 faq:
   - question: "Garantálható az AI-megjelenés?"
     answer: "Nem. A Google is azt írja, hogy a feltételek teljesítése sem garantálja, hogy egy oldalt feltérképez, indexel vagy megjelenít. Aki garanciát ígér, olyat ígér, amit nem tud betartani."
@@ -54,4 +54,4 @@ A strukturált adat gépek számára is egyértelművé teszi, mi szerepel az ol
 
 Senki nem tudja megígérni, hogy egy AI-válasz a te oldaladat idézi. Amit tehetsz: elérhetővé teszed, rendben tartod, és hasznos tartalmat írsz. Ebben a [szolgáltatásunk](/szolgaltatas) is segít.
 
-<p class="note"><strong>Források:</strong> <a href="https://developers.openai.com/api/docs/bots">OpenAI – keresőrobotok</a>, <a href="https://developers.google.com/search/docs/appearance/ai-features">Google – AI-funkciók és a weboldalad</a></p>
+<p class="note"><strong>Források:</strong> <a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI – keresőrobotok</a>, <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">Google – AI-funkciók és a weboldalad</a></p>

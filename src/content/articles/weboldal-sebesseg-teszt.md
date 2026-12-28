@@ -59,4 +59,4 @@ A mobilos mérés középkategóriás telefonnal és mobilhálózattal számol. 
 
 Ha ezt nem szeretnéd magad intézni, nézd meg, [mit vállalunk a szolgáltatásunkban](/szolgaltatas).
 
-<p class="note"><strong>Források:</strong> <a href="https://developers.google.com/speed/docs/insights/v5/about">Google – PageSpeed Insights</a>, <a href="https://web.dev/articles/vitals">web.dev – Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/page-experience">Google – az oldalélmény és a keresés</a></p>
+<p class="note"><strong>Források:</strong> <a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener">Google – PageSpeed Insights</a>, <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev – Web Vitals</a>, <a href="https://developers.google.com/search/docs/appearance/page-experience" target="_blank" rel="noopener">Google – az oldalélmény és a keresés</a></p>

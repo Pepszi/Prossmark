@@ -56,8 +56,18 @@ const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
         <p class="text-[0.9375rem] text-text-muted">Frissítve: <time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time></p>
       </div>
 
-      <div class="flex flex-wrap items-start gap-x-18 gap-y-14">
-        <article class="min-w-0 flex-[999_1_40rem] max-md:basis-full">
+      <div class="grid grid-cols-[minmax(0,1fr)_20rem] grid-rows-[auto_1fr] items-start gap-x-18 gap-y-14 max-lg:grid-cols-1 max-lg:grid-rows-none">
+        <nav aria-label="Tartalomjegyzék" class="col-start-2 row-start-1 flex min-w-0 flex-col gap-4 max-lg:col-start-1 max-lg:row-auto">
+          <Eyebrow>Tartalom</Eyebrow>
+          <ul>
+            {contents.map(({ label, id }) => (
+              <li>
+                <a href={`#${id}`} class={`${sideLink} [--underline-rest:transparent]`}><span class="link-underline">{label}</span></a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <article class="col-start-1 row-span-2 row-start-1 min-w-0 max-lg:row-auto">
           {
             summary && (
               <div id="roviden" class="flex flex-col gap-4 rounded-[4px] border border-border-strong bg-tint p-8 max-sm:p-6">
@@ -73,13 +83,13 @@ const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
 
           {
             faq.length > 0 && (
-              <section aria-labelledby="gyakori-kerdesek" class="mt-14 flex flex-col gap-6 border-t border-border pt-14">
+              <section aria-labelledby="gyakori-kerdesek" class="mt-16 flex flex-col gap-6">
                 <h2 id="gyakori-kerdesek" class="heading-section text-[2.25rem] leading-[1.1] max-md:text-[1.75rem]">
                   <strong>Gyakori</strong> kérdések
                 </h2>
-                <div class="border-b border-border">
+                <div class="flex flex-col gap-8">
                   {faq.map((item) => (
-                    <div class="flex flex-col gap-2.5 border-t border-border py-6">
+                    <div class="flex flex-col gap-2.5">
                       <h3 class="heading-card">{item.question}</h3>
                       <p class="text-pretty text-text-muted">{item.answer}</p>
                     </div>
@@ -104,28 +114,16 @@ const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
           </aside>
         </article>
 
-        <div class="flex min-w-0 flex-[1_1_20rem] flex-col gap-14">
-          <nav aria-label="Tartalomjegyzék" class="flex flex-col gap-4">
-            <Eyebrow>Tartalom</Eyebrow>
-            <ul>
-              {contents.map(({ label, id }) => (
-                <li>
-                  <a href={`#${id}`} class={`${sideLink} [--underline-rest:transparent]`}><span class="link-underline">{label}</span></a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-label="További cikkek" class="flex flex-col gap-4">
-            <Eyebrow>További cikkek</Eyebrow>
-            <ul>
-              {others.map((item) => (
-                <li>
-                  <a href={articleHref(item)} class={`${sideLink} font-semibold [--underline-rest:transparent]`}><span class="link-underline">{item.data.title}</span></a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+        <nav aria-label="További cikkek" class="col-start-2 row-start-2 flex min-w-0 flex-col gap-4 max-lg:col-start-1 max-lg:row-auto">
+          <Eyebrow>További cikkek</Eyebrow>
+          <ul>
+            {others.map((item) => (
+              <li>
+                <a href={articleHref(item)} class={`${sideLink} font-semibold [--underline-rest:transparent]`}><span class="link-underline">{item.data.title}</span></a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </div>
   </main>
@@ -141,16 +139,13 @@ const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
       margin-top: 1.5rem;
     }
     & h2 {
-      @apply heading-section border-t border-border;
-      margin-top: 3.5rem;
-      padding-top: 3.5rem;
+      @apply heading-section;
+      margin-top: 4rem;
       font-size: 2.25rem;
       line-height: 1.1;
     }
     & h2.continued {
       margin-top: 3rem;
-      padding-top: 0;
-      border-top: 0;
     }
     & h3 {
       @apply heading-card;

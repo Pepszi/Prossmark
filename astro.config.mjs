@@ -4,12 +4,13 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
+import externalLinks from "./src/plugins/external-links";
 import headingIds from "./src/plugins/heading-ids";
 import isIndexable from "./src/plugins/is-indexable";
 
 export default defineConfig({
   site: "https://prossmark.hu",
-  markdown: { processor: satteri({ hastPlugins: [headingIds] }) },
+  markdown: { processor: satteri({ hastPlugins: [headingIds, externalLinks] }) },
   integrations: [mdx(), sitemap({ filter: isIndexable })],
   vite: { plugins: [tailwindcss()] },
 });
