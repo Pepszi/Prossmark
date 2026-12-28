@@ -1,0 +1,245 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import FaqSchema from "../../components/seo/FaqSchema.astro";
+import Button from "../../components/ui/Button.astro";
+import Eyebrow from "../../components/ui/Eyebrow.astro";
+import { articleHref, getArticles } from "../../data/articles";
+
+export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  return articles
+    .filter((article) => !article.data.draft)
+    .map((article) => ({ params: { slug: article.id }, props: { article, articles } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  article: CollectionEntry<"articles">;
+  articles: CollectionEntry<"articles">[];
+}
+
+const { article, articles } = Astro.props;
+const { title, description, seoTitle, metaDescription, heading, summary, faq, toc, related, publishDate, updatedDate } = article.data;
+const { Content, headings } = await render(article);
+
+const sections = toc
+  ? toc.map(({ label, heading }) => {
+      const match = headings.find((item) => item.text === heading);
+      if (!match) throw new Error(`${article.id}: no heading matches the toc entry "${heading}"`);
+      return { label, id: match.slug };
+    })
+  : headings.filter((item) => item.depth === 2).map((item) => ({ label: item.text, id: item.slug }));
+
+const contents = [
+  ...(summary ? [{ label: "Röviden", id: "roviden" }] : []),
+  ...sections,
+  ...(faq.length ? [{ label: "Gyakori kérdések", id: "gyakori-kerdesek" }] : []),
+];
+
+const others = related
+  ? related.flatMap(({ id }) => articles.filter((item) => item.id === id))
+  : articles.filter((item) => item.id !== article.id).slice(0, 3);
+
+const date = updatedDate ?? publishDate;
+const formattedDate = date.toLocaleDateString("hu-HU", { dateStyle: "long", timeZone: "UTC" });
+const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
+---
+
+<Base title={seoTitle ?? title} description={metaDescription ?? description}>
+  <main class="border-b border-border">
+    <div class="container-page flex flex-col gap-14 pt-16 pb-22">
+      <div class="flex flex-col gap-6">
+        <h1 class="max-w-[62.5rem] text-[3.75rem] leading-[1.05] font-light tracking-[-0.04em] text-balance max-md:text-[2.5rem]">
+          {heading ? <><strong class="font-extrabold">{heading.lead}</strong> {heading.rest}</> : title}
+        </h1>
+        <p class="text-[0.9375rem] text-text-muted">Frissítve: <time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time></p>
+      </div>
+
+      <div class="flex flex-wrap items-start gap-x-18 gap-y-14">
+        <article class="min-w-0 flex-[999_1_40rem] max-md:basis-full">
+          {
+            summary && (
+              <div id="roviden" class="flex flex-col gap-4 rounded-[4px] border border-border-strong bg-tint p-8 max-sm:p-6">
+                <Eyebrow>Röviden</Eyebrow>
+                <p class="text-pretty">{summary}</p>
+              </div>
+            )
+          }
+
+          <div class="article-body">
+            <Content />
+          </div>
+
+          {
+            faq.length > 0 && (
+              <section aria-labelledby="gyakori-kerdesek" class="mt-14 flex flex-col gap-6 border-t border-border pt-14">
+                <h2 id="gyakori-kerdesek" class="heading-section text-[2.25rem] leading-[1.1] max-md:text-[1.75rem]">
+                  <strong>Gyakori</strong> kérdések
+                </h2>
+                <div class="border-b border-border">
+                  {faq.map((item) => (
+                    <div class="flex flex-col gap-2.5 border-t border-border py-6">
+                      <h3 class="heading-card">{item.question}</h3>
+                      <p class="text-pretty text-text-muted">{item.answer}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          <aside class="theme-inverse mt-14 flex flex-col items-start gap-6 overflow-hidden rounded-[4px] px-12 pt-12 max-sm:px-6 max-sm:pt-8">
+            <h2 class="heading-section"><strong>Mennyibe kerülne</strong> a te weboldalad?</h2>
+            <p class="max-w-[32.5rem] text-pretty text-text-muted">
+              Három csomag közül választhatsz, hűségidővel indulási díj nélkül. A domain végig a te neveden marad.
+            </p>
+            <div class="flex items-start justify-between gap-6 self-stretch max-sm:flex-col">
+              <Button href="/arak" dot class="mb-12 max-sm:mb-0 max-sm:whitespace-normal">Megnézem a csomagokat</Button>
+              <div aria-hidden="true" class="flex h-22 gap-6 self-end overflow-hidden">
+                <span class="block size-31 flex-none rounded-full bg-accent"></span>
+                <span class="block size-31 flex-none rounded-full bg-accent"></span>
+              </div>
+            </div>
+          </aside>
+        </article>
+
+        <div class="flex min-w-0 flex-[1_1_20rem] flex-col gap-14">
+          <nav aria-label="Tartalomjegyzék" class="flex flex-col gap-4">
+            <Eyebrow>Tartalom</Eyebrow>
+            <ul>
+              {contents.map(({ label, id }) => (
+                <li>
+                  <a href={`#${id}`} class={`${sideLink} [--underline-rest:transparent]`}><span class="link-underline">{label}</span></a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="További cikkek" class="flex flex-col gap-4">
+            <Eyebrow>További cikkek</Eyebrow>
+            <ul>
+              {others.map((item) => (
+                <li>
+                  <a href={articleHref(item)} class={`${sideLink} font-semibold [--underline-rest:transparent]`}><span class="link-underline">{item.data.title}</span></a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+  {faq.length > 0 && <FaqSchema items={faq} />}
+</Base>
+
+<style is:global>
+  /* Typography of the Markdown/MDX article text, which can't take utility classes. */
+  @reference "../../styles/global.css";
+
+  .article-body {
+    & > * {
+      margin-top: 1.5rem;
+    }
+    & h2 {
+      @apply heading-section border-t border-border;
+      margin-top: 3.5rem;
+      padding-top: 3.5rem;
+      font-size: 2.25rem;
+      line-height: 1.1;
+    }
+    & h2.continued {
+      margin-top: 3rem;
+      padding-top: 0;
+      border-top: 0;
+    }
+    & h3 {
+      @apply heading-card;
+    }
+    & p {
+      @apply text-pretty text-text-muted;
+    }
+    & :is(ul, ol) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    & ol {
+      list-style: decimal;
+      padding-left: 1.25rem;
+    }
+    & ul > li {
+      position: relative;
+      padding-left: 1.1875rem;
+    }
+    & ul > li::before {
+      content: "";
+      position: absolute;
+      top: 0.625rem;
+      left: 0;
+      width: 0.4375rem;
+      height: 0.4375rem;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+    & a {
+      @apply link-underline;
+    }
+    & strong {
+      font-weight: 600;
+    }
+    & h2 strong {
+      font-weight: 800;
+    }
+    & .note {
+      font-size: 0.9375rem;
+    }
+    & .note strong {
+      color: var(--color-text);
+    }
+    & .nowrap {
+      white-space: nowrap;
+    }
+    & .table-scroll {
+      overflow-x: auto;
+    }
+    & table {
+      width: 100%;
+      min-width: 40rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    & :is(th, td) {
+      padding: 1.125rem 1rem;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+      font-weight: 400;
+    }
+    & :is(th, td):first-child {
+      padding-left: 0;
+    }
+    & tbody th {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    & thead th {
+      padding-top: 0;
+      border-bottom-color: var(--color-border-strong);
+      vertical-align: bottom;
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    & thead th:nth-child(2) {
+      width: 25%;
+    }
+    & thead th:nth-child(3) {
+      width: 31%;
+    }
+    & thead th:nth-child(4) {
+      width: 33%;
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getSitePages } from "../../data/site-pages";
+
+const pages = await getSitePages();
+---
+
+<Base title="Pages" noindex bare>
+  <main lang="en" class="container-page py-12">
+    <a href="/dev" class="link-underline">Back to dev</a>
+    <h1 class="mt-4 mb-8 text-[2rem] font-extrabold">Pages</h1>
+    <ul class="border-b border-border">
+      {
+        pages.map(({ title, path, indexed }) => (
+          <li class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-border py-3">
+            {path ? (
+              <a href={path} class="min-w-0 flex-1 basis-80">
+                <span class="link-underline font-semibold" lang="hu">{title}</span>
+                <code class="ml-3 text-[0.875rem] break-all text-text-muted">{path}</code>
+              </a>
+            ) : (
+              <span class="min-w-0 flex-1 basis-80 font-semibold text-text-muted" lang="hu">{title}</span>
+            )}
+            <span class="text-[0.875rem] text-text-muted">{!path ? "Draft, no page yet" : indexed ? "Indexed" : "Not indexed"}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>

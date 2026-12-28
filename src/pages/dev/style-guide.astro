@@ -54,7 +54,8 @@ const groups = [
 <Base title="Style guide" noindex bare>
   <main lang="en">
     <div class="container-page py-12">
-      <h1 class="text-[2rem] font-extrabold">Style guide</h1>
+      <a href="/dev" class="link-underline">Back to dev</a>
+      <h1 class="mt-4 text-[2rem] font-extrabold">Style guide</h1>
     </div>
     {
       groups.map((group) => (
@@ -194,6 +195,9 @@ const groups = [
     <Faq />
     <h2 class="heading-card container-page border-t border-border py-8">CallToAction</h2>
     <CallToAction text="Supporting text.">
+      <Fragment slot="title"><strong>Bold lead,</strong> light rest</Fragment>
+    </CallToAction>
+    <CallToAction text="Custom button label and link." buttonLabel="Megnézem a csomagokat" buttonHref="/arak">
       <Fragment slot="title"><strong>Bold lead,</strong> light rest</Fragment>
     </CallToAction>
   </main>

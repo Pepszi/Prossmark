@@ -1,5 +1,6 @@
 ---
 import { faqItems } from "../../data/faq";
+import FaqSchema from "../seo/FaqSchema.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 ---
 
@@ -27,6 +28,8 @@ import SectionHeading from "../ui/SectionHeading.astro";
     </div>
   </div>
 </section>
+
+<FaqSchema items={faqItems} />
 
 <style>
   /* Animate the answer's height and opacity. Browsers without this support open it instantly. */

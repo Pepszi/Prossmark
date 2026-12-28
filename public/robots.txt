@@ -7,3 +7,5 @@ Disallow: /about/peter/peter-04-
 Disallow: /about/peter/peter-05-
 Disallow: /about/peter/peter-06-
 Disallow: /about/peter/peter-07-
+
+Sitemap: https://prossmark.hu/sitemap-index.xml

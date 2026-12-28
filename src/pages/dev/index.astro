@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const links = [
+  { label: "Style guide", href: "/dev/style-guide", text: "Colors and reusable components." },
+  { label: "Pages", href: "/dev/pages", text: "Every page, including the non-indexed ones." },
+  { label: "Sitemap", href: "/sitemap-index.xml", text: "The XML sitemap. Built site only, not the dev server." },
+  { label: "Robots.txt", href: "/robots.txt", text: "What crawlers are allowed to do." },
+];
+---
+
+<Base title="Dev" noindex bare>
+  <main lang="en" class="container-page py-12">
+    <h1 class="mb-8 text-[2rem] font-extrabold">Dev</h1>
+    <ul class="grid grid-cols-4 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
+      {
+        links.map(({ label, href, text }) => (
+          <li>
+            <a href={href} class="flex h-full flex-col gap-2 rounded-[4px] border border-border-strong p-8 hover:bg-tint">
+              <span class="heading-card">{label}</span>
+              <span class="text-text-muted">{text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>
