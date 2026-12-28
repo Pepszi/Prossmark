@@ -81,7 +81,7 @@ const flexOnly = "hidden in-data-[mode=flex]:inline";
     )
   }
   <Button
-    href="/kapcsolat"
+    href={`/kapcsolat?csomag=${plan.name.toLowerCase()}`}
     variant={plan.featured ? "primary" : "secondary"}
     dot={plan.featured}
     aria-label={`${plan.name} csomagot választom`}

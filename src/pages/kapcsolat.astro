@@ -62,7 +62,7 @@ const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6
             <FormField label="Mivel foglalkozik a céged?" type="text" name="business" placeholder="pl. fogorvosi rendelő, étterem" required />
             <FormField label="Melyik csomag érdekel?" control="select" name="plan">
               <option class="bg-background">Még nem tudom</option>
-              {plans.map((plan) => <option class="bg-background">{`${plan.name} – ${plan.price} / hó + ÁFA`}</option>)}
+              {plans.map((plan) => <option class="bg-background" data-plan={plan.name.toLowerCase()}>{`${plan.name} – ${plan.price} / hó + ÁFA`}</option>)}
             </FormField>
           </div>
           <FormField label="Van már weboldalad?" type="text" inputmode="url" name="website" autocomplete="url" placeholder="ha igen, add meg a címét" />
@@ -70,7 +70,7 @@ const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6
           <Checkbox name="privacy" value="Elfogadva" required>
             Elolvastam az <a href={privacyHref} class="font-semibold text-text"><span class="link-underline">Adatvédelmi tájékoztatót</span></a>.*
           </Checkbox>
-          <Button type="submit" dot class="mt-2 self-start max-sm:self-stretch">Érdeklődés elküldése</Button>
+          <Button type="submit" dot class="mt-2 self-start max-sm:self-stretch">Küldés</Button>
           <p data-form-error role="alert" hidden class="font-semibold">
             Az üzenetedet most nem sikerült elküldeni. Próbáld újra, vagy írj nekünk a{" "}
             <a href={`mailto:${contact.email}`}><span class="link-underline">{contact.email}</span></a> címre.
@@ -109,6 +109,14 @@ const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6
     <Faq />
   </main>
 </Base>
+
+<script>
+  // Preselects the package the visitor chose on a pricing card (/kapcsolat?csomag=plus).
+  const chosenPlan = new URLSearchParams(window.location.search).get("csomag")?.toLowerCase();
+  const planOptions = document.querySelectorAll<HTMLOptionElement>("[data-contact-form] option[data-plan]");
+  const chosenOption = [...planOptions].find((option) => option.dataset.plan === chosenPlan);
+  if (chosenOption) chosenOption.selected = true;
+</script>
 
 <script>
   // Sends the contact form without leaving the page.
