@@ -1,11 +1,237 @@
 ---
 import LegalPage from "../layouts/LegalPage.astro";
+import { contact } from "../data/navigation";
 ---
 
-<LegalPage title="ÁSZF">
-  <p>Ez egyelőre helykitöltő szöveg, a végleges tartalom hamarosan felkerül az oldalra.</p>
-  <h2>Általános rendelkezések</h2>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec sed odio dui.</p>
-  <h2>A szolgáltatás feltételei</h2>
-  <p>Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur.</p>
+<LegalPage
+  title="ÁSZF"
+  description="A Prossmark havidíjas weboldal-szolgáltatás általános szerződési feltételei: csomagok, díjak, hűségidő, felmondás, kivásárlás és adatkezelés."
+>
+  <p><strong>Általános Szerződési Feltételek – Prossmark havidíjas weboldal-szolgáltatás</strong></p>
+
+  <h2>1. A Szolgáltató adatai</h2>
+  <ul>
+    <li><strong>Cégnév:</strong> PRO-SS Kft. (a Prossmark márka tulajdonosa)</li>
+    <li><strong>Székhely:</strong> 2310 Szigetszentmiklós, Árpád utca 40.</li>
+    <li><strong>Cégjegyzékszám:</strong> 13-09-129554</li>
+    <li><strong>Nyilvántartó bíróság:</strong> Budapest Környéki Törvényszék Cégbírósága</li>
+    <li><strong>Adószám:</strong> 12938689-2-13</li>
+    <li><strong>Képviselő:</strong> Madácsi Péter ügyvezető</li>
+    <li><strong>E-mail:</strong> <a href={`mailto:${contact.email}`}><span class="link-underline">{contact.email}</span></a></li>
+    <li><strong>Telefon:</strong> <a href={contact.phoneHref}><span class="link-underline">{contact.phone}</span></a></li>
+    <li><strong>Honlap:</strong> <a href="/"><span class="link-underline">https://prossmark.hu</span></a></li>
+    <li><strong>Tárhelyszolgáltató:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA; privacyquestions@cloudflare.com</li>
+  </ul>
+
+  <h2>2. Fogalmak és hatály</h2>
+  <p>2.1. Ez az ÁSZF a Szolgáltató és az Ügyfél között a Prossmark szolgáltatásra kötött minden szerződésre vonatkozik. Az ÁSZF az egyedi szerződéssel együtt érvényes. Ha a kettő eltér, az egyedi szerződés az irányadó.</p>
+  <p>2.2. Az ÁSZF-ben használt fogalmak:</p>
+  <ul>
+    <li><strong>Ügyfél:</strong> aki a Szolgáltatóval szerződést köt. Ügyfél csak cég vagy egyéni vállalkozó lehet, aki a szerződést a gazdasági tevékenysége körében köti.</li>
+    <li><strong>Weboldal:</strong> az a weboldal, amelyet a Szolgáltató az Ügyfélnek elkészít és üzemeltet.</li>
+    <li><strong>Havidíj:</strong> a választott csomag havi díja és az extra oldalak havi díja együtt.</li>
+    <li><strong>Hűségidő:</strong> a szerződés aláírásától számított 12 hónap, ha az Ügyfél hűségidővel szerződött.</li>
+    <li><strong>Indulási díj:</strong> az az egyszeri díj, amelyet a hűségidő nélkül szerződő Ügyfél fizet, és amelyet a Szolgáltató a hűségidőt vállaló Ügyfélnek elenged.</li>
+    <li><strong>Módosítási keret:</strong> a havidíjban foglalt, havonta felhasználható munkaidő.</li>
+  </ul>
+  <p>2.3. A Szolgáltató magánszeméllyel (fogyasztóval) nem köt szerződést. Az Ügyfél az egyedi szerződésben kijelenti, hogy a szerződést a gazdasági tevékenysége körében, nem fogyasztóként köti.</p>
+
+  <h2>3. Csomagok és díjak</h2>
+  <p>3.1. A csomagok tartalma:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th><span class="sr-only">Jellemző</span></th><th>START</th><th>PLUS</th><th>PRO</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Statikus oldalak száma</th><td>legfeljebb 3</td><td>legfeljebb 7</td><td>induláskor legfeljebb 12, később bővíthető</td></tr>
+        <tr><th>Módosítási keret havonta</th><td>1 apró módosítás (kb. 30 perc)</td><td>2 óra</td><td>4 óra</td></tr>
+        <tr><th>Kapcsolati űrlap, térkép, alap SEO</th><td>igen</td><td>igen</td><td>igen</td></tr>
+        <tr><th>Blog és referenciák</th><td>nem</td><td>igen</td><td>igen</td></tr>
+        <tr><th>Analitika és Search Console beállítása</th><td>nem</td><td>igen</td><td>igen</td></tr>
+        <tr><th>Integrált funkciók (pl. időpontfoglaló, árkalkulátor)</th><td>nem</td><td>igen</td><td>igen</td></tr>
+        <tr><th>Többnyelvű oldal</th><td>nem</td><td>igen</td><td>igen</td></tr>
+        <tr><th>Konverziómérés igény szerint, kiemelt prioritású üzemeltetés</th><td>nem</td><td>nem</td><td>igen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>3.2. Minden csomag havidíja tartalmazza a Weboldal megtervezését és elkészítését, a szövegírást, a tárhelyet, az SSL-tanúsítványt, a biztonsági mentéseket, a rendszerfrissítéseket és a módosítási keretet.</p>
+  <p>3.3. A díjak forintban, nettó és 27% áfával növelt bruttó összegben:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Díj</th><th>START</th><th>PLUS</th><th>PRO</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Havidíj, nettó</th><td>14 900 Ft</td><td>24 900 Ft</td><td>49 900 Ft</td></tr>
+        <tr><th>Havidíj, bruttó</th><td>18 923 Ft</td><td>31 623 Ft</td><td>63 373 Ft</td></tr>
+        <tr><th>Indulási díj 12 hónap hűségidővel</th><td>0 Ft</td><td>0 Ft</td><td>0 Ft</td></tr>
+        <tr><th>Indulási díj hűségidő nélkül, nettó</th><td>89 900 Ft</td><td>159 900 Ft</td><td>299 900 Ft</td></tr>
+        <tr><th>Indulási díj hűségidő nélkül, bruttó</th><td>114 173 Ft</td><td>203 073 Ft</td><td>380 873 Ft</td></tr>
+        <tr><th>Kivásárlási listaár, nettó</th><td>180 000 Ft</td><td>320 000 Ft</td><td>600 000 Ft</td></tr>
+        <tr><th>Kivásárlási listaár, bruttó</th><td>228 600 Ft</td><td>406 400 Ft</td><td>762 000 Ft</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>3.4. Minden csomagra érvényes további díjak:</p>
+  <ul>
+    <li>Extra oldal a csomag oldalszámán felül: nettó 2 500 Ft (bruttó 3 175 Ft) havonta és oldalanként.</li>
+    <li>Munka a módosítási kereten felül: nettó 15 000 Ft (bruttó 19 050 Ft) óránként.</li>
+  </ul>
+  <p>3.5. A domain regisztrációjának és éves megújításának díja, valamint az e-mail-fiókok és a harmadik felek fizetős szolgáltatásainak díja nem része a havidíjnak. Ezeket az Ügyfél fizeti, kivéve, ha az egyedi szerződés mást mond.</p>
+  <p>3.6. A havidíj a hűségidő alatt nem változik. Ezután a Szolgáltató legalább 60 nappal korábban küldött e-mailben módosíthatja, ha az infláció vagy a szolgáltatás nyújtásának költsége (például a tárhely díja) ezt indokolja. Az értesítés megjelöli a változás okát és mértékét. Az Ügyfél a változás hatálybalépéséig díjmentesen felmondhatja a szerződést.</p>
+
+  <h2>4. A szerződés létrejötte</h2>
+  <p>4.1. Az Ügyfél a Honlap űrlapján, e-mailben, telefonon vagy időpontfoglalással veheti fel a kapcsolatot. A konzultáció ingyenes, és egyik felet sem kötelezi szerződéskötésre. A Honlapon szerződést kötni nem lehet.</p>
+  <p>4.2. A szerződés akkor jön létre, amikor az egyedi szerződést mindkét fél aláírta. Az aláírás papíron vagy legalább fokozott biztonságú elektronikus aláírással történhet.</p>
+  <p>4.3. Az egyedi szerződés tartalmazza a felek adatait, a választott csomagot, azt, hogy van-e hűségidő, a díjakat, a Weboldal fő funkcióit és a várható elkészülési időt.</p>
+  <p>4.4. A Szolgáltató az ÁSZF-et az aláírás előtt átadja vagy e-mailben elküldi. Az Ügyfél az aláírással igazolja, hogy megismerte és elfogadta.</p>
+  <p>4.5. A Szolgáltató külön felhívja az Ügyfél figyelmét a hűségidőre és a korai felmondás díjára (9. pont), a felfüggesztésre (8. pont), valamint a felelősség korlátozására (14. pont). Ezeket az Ügyfél az egyedi szerződésben külön nyilatkozattal fogadja el.</p>
+  <p>4.6. A szerződés nyelve magyar. Az aláírt szerződést a Szolgáltató megőrzi, és az Ügyfél kérésére másolatot ad róla. A Szolgáltató nem vetette alá magát magatartási kódexnek.</p>
+
+  <h2>5. A Weboldal elkészítése</h2>
+  <p>5.1. A munka a szerződés aláírása és az első havidíj megfizetése után kezdődik. Hűségidő nélküli szerződésnél az indulási díjat is meg kell fizetni.</p>
+  <p>5.2. Az Ügyfél átadja a szükséges anyagokat (logó, képek, cégadatok, szakmai információk). A szövegeket ezek alapján a Szolgáltató írja meg.</p>
+  <p>5.3. A várható elkészülési időt az egyedi szerződés tartalmazza. Ha az Ügyfél az anyagokat vagy a visszajelzést késve adja meg, az elkészülési idő a késedelem idejével meghosszabbodik.</p>
+  <p>5.4. A Szolgáltató az élesítés előtt bemutatja a Weboldalt. Az Ügyfél két körben díjmentesen kérhet javítást. A további javításokra a módosítási keret, azon felül az óradíj vonatkozik. A Szolgáltató hibájának kijavítása mindig díjmentes, és nem számít bele a javítási körökbe.</p>
+  <p>5.5. A Weboldal az Ügyfél írásbeli (e-mailes) jóváhagyása után élesedik. Jóváhagyás előtt az Ügyfél ellenőrzi a szövegek szakmai és ténybeli helyességét.</p>
+
+  <h2>6. Üzemeltetés és módosítások</h2>
+  <p>6.1. A Szolgáltató a szerződés ideje alatt üzemelteti a Weboldalt, rendszeres biztonsági mentést készít, és elvégzi a szükséges frissítéseket. Meghatározott rendelkezésre állási arányt nem vállal. Az észlelt vagy bejelentett üzemzavar elhárítását haladéktalanul megkezdi.</p>
+  <p>6.2. A tervezett karbantartásról, ha az érezhető leállással jár, a Szolgáltató előre értesíti az Ügyfelet.</p>
+  <p>6.3. Módosítást a {contact.email} címen lehet kérni. A kisebb módosítások általában egy munkanapon belül készülnek el.</p>
+  <p>6.4. A módosítási keret havonta nyílik meg, a fel nem használt része nem vihető át a következő hónapra.</p>
+  <p>6.5. Ha egy kérés meghaladja a keretet, a Szolgáltató előre közli a várható időt és díjat. A kereten felüli munkát csak az Ügyfél írásbeli jóváhagyása után kezdi el.</p>
+  <p>6.6. Nagyobb csomagra bármikor lehet váltani, a hűségidő ettől nem indul újra. Kisebb csomagra a hűségidő után lehet váltani, ha a Weboldal belefér a kisebb csomag kereteibe. A váltás a következő hónaptól érvényes.</p>
+
+  <h2>7. Fizetés</h2>
+  <p>7.1. Az első havidíj, valamint hűségidő nélkül az indulási díj a szerződés aláírásakor esedékes.</p>
+  <p>7.2. A további havidíjak havonta, előre esedékesek. A Szolgáltató minden hónapban elektronikus számlát küld az Ügyfél e-mail-címére, a fizetési határidő a számla kiállításától számított 8 nap. Az Ügyfél az elektronikus számlához hozzájárul.</p>
+  <p>7.3. Fizetni átutalással, valamint, ha a Szolgáltató elérhetővé teszi, bankkártyával lehet.</p>
+  <p>7.4. A bankkártyás fizetést a Stripe Payments Europe, Limited (Írország) bonyolítja. A kártyaadatokat a Stripe kezeli, a Szolgáltató nem fér hozzájuk.</p>
+  <p>7.5. Bankkártyás fizetésnél az Ügyfél a kártya megadásakor külön hozzájárul ahhoz, hogy a havidíjat a rendszer havonta automatikusan levonja. A hozzájárulást bármikor visszavonhatja, ekkor átutalással fizet tovább. A visszavonás a szerződést nem szünteti meg.</p>
+  <p>7.6. A kereten felüli munkát a Szolgáltató a teljesítés után, 8 napos határidővel számlázza.</p>
+
+  <h2>8. Késedelmes fizetés</h2>
+  <p>8.1. Ha az Ügyfél nem fizet határidőre, a Szolgáltató e-mailben fizetési felszólítást küld.</p>
+  <p>8.2. A fizetési határidőt követő 15. nap után a Szolgáltató a Weboldalt elérhetetlenné teheti, ha erre legalább 5 nappal korábban e-mailben figyelmeztette az Ügyfelet. A tartozás megfizetése után egy munkanapon belül visszakapcsolja. A havidíj a felfüggesztés idejére is jár.</p>
+  <p>8.3. A fizetési határidőt követő 30. nap után a Szolgáltató a szerződést azonnali hatállyal felmondhatja, ha a felszólításban erre a következményre figyelmeztette az Ügyfelet. Ha a felmondás a hűségidőre esik, az Ügyfél a 9.4. pont szerinti díjat fizeti.</p>
+  <p>8.4. Késedelem esetén az Ügyfél a Polgári Törvénykönyv szerinti késedelmi kamatot fizeti. Ezen felül a 2016. évi IX. törvény szerinti behajtási költségátalányt is köteles megfizetni.</p>
+
+  <h2>9. Időtartam, hűségidő és felmondás</h2>
+  <p>9.1. A szerződés határozatlan időre szól. Ha az Ügyfél hűségidőt vállal, a Szolgáltató elengedi az indulási díjat.</p>
+  <p>9.2. A hűségidő leteltével a szerződés változatlan havidíjjal folytatódik, új hűségidő nem kezdődik.</p>
+  <p>9.3. Az Ügyfél a szerződést indokolás nélkül, 30 napos felmondási idővel mondhatja fel, a {contact.email} címre küldött e-mailben vagy postai levélben. A havidíj a felmondási idő végéig jár.</p>
+  <p>9.4. Ha a szerződés az Ügyfél felmondása miatt a hűségidő vége előtt szűnik meg, az Ügyfél a megszűnésig esedékes havidíjakon felül megfizeti a csomagjának elengedett indulási díját (3.3. pont). Ez a díj nem lehet több, mint a hűségidőből hátralévő havidíjak összege.</p>
+  <p>9.5. Példák a 9.4. pontra, START csomaggal, nettó összegben:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Megszűnés</th><th>Hátralévő havidíjak</th><th>Fizetendő díj</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>3. hónap végén</th><td>9 × 14 900 = 134 100 Ft</td><td>89 900 Ft (a teljes indulási díj)</td></tr>
+        <tr><th>6. hónap végén</th><td>6 × 14 900 = 89 400 Ft</td><td>89 400 Ft</td></tr>
+        <tr><th>10. hónap végén</th><td>2 × 14 900 = 29 800 Ft</td><td>29 800 Ft</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>9.6. Nem kell megfizetni a 9.4. pont szerinti díjat, ha:</p>
+  <ul>
+    <li>az Ügyfél a Szolgáltató súlyos szerződésszegése vagy hibás teljesítése miatt mondja fel a szerződést;</li>
+    <li>az Ügyfél az ÁSZF hátrányos módosítása miatt mondja fel a szerződést (17.2. pont);</li>
+    <li>az Ügyfél a Weboldalt a 10. pont szerint kivásárolja.</li>
+  </ul>
+  <p>9.7. A Szolgáltató a szerződést a hűségidő alatt rendes felmondással nem szüntetheti meg. A hűségidő után, illetve hűségidő nélküli szerződésnél 60 napos felmondási idővel mondhatja fel.</p>
+  <p>9.8. Bármelyik fél azonnali hatállyal felmondhatja a szerződést, ha a másik fél súlyosan megszegi, és a szerződésszegést írásbeli felszólítás után 15 napon belül nem szünteti meg. A nemfizetésre a 8. pont vonatkozik.</p>
+  <p>9.9. A szerződés megszűnésekor a Weboldal elérhetősége megszűnik, kivéve, ha az Ügyfél kivásárolta. Az Ügyfél a saját adatait a 12. pont szerint kaphatja meg. Az előre kifizetett, de a megszűnés utáni időre járó díjat a Szolgáltató 14 napon belül visszafizeti.</p>
+
+  <h2>10. Kivásárlás</h2>
+  <p>10.1. Az Ügyfél a Weboldalt megvásárolhatja: hűségidővel 6, hűségidő nélkül 12 megfizetett havidíj után.</p>
+  <p>10.2. A kivásárlási ár a kivásárláskor érvényes csomag listaára (3.3. pont), levonva belőle:</p>
+  <ul>
+    <li>az addig megfizetett havidíjak felét, és</li>
+    <li>hűségidő nélküli szerződésnél a megfizetett indulási díj teljes összegét.</li>
+  </ul>
+  <p>10.3. A kivásárlási ár nem lehet nullánál kevesebb. 24 megfizetett havidíj után a kivásárlási ár 0 Ft.</p>
+  <p>10.4. Példák nettó összegben, végig azonos csomaggal és extra oldalak nélkül:</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Kivásárlás ideje</th><th>START</th><th>PLUS</th><th>PRO</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Hűségidővel, 6 havidíj után</th><td>135 300 Ft</td><td>245 300 Ft</td><td>450 300 Ft</td></tr>
+        <tr><th>Hűségidővel, 12 havidíj után</th><td>90 600 Ft</td><td>170 600 Ft</td><td>300 600 Ft</td></tr>
+        <tr><th>Hűségidő nélkül, 12 havidíj után</th><td>700 Ft</td><td>10 700 Ft</td><td>700 Ft</td></tr>
+        <tr><th>24 havidíj után</th><td>0 Ft</td><td>0 Ft</td><td>0 Ft</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>10.5. A kivásárlási szándékot e-mailben kell bejelenteni. A Szolgáltató közli a pontos árat és számlát küld. A 0 Ft-os kivásárláshoz is szükséges a bejelentés.</p>
+  <p>10.6. A vételár megfizetésétől számított 15 napon belül a Szolgáltató átadja a Weboldal működéséhez szükséges fájlokat, forráskódot és tartalmat olyan formában, hogy a Weboldal más tárhelyen üzembe helyezhető legyen. Az átadással a szerződés megszűnik.</p>
+  <p>10.7. Kivásárlás után a tárhelyről, a biztonságról és a karbantartásról az Ügyfél gondoskodik. A harmadik felek szolgáltatásaira (például időpontfoglaló rendszerre) az Ügyfélnek saját előfizetést kell kötnie.</p>
+  <p>10.8. A Szolgáltató a szerződésben rögzített kivásárlási listaárat és levonási szabályokat a szerződés ideje alatt az Ügyfél hátrányára nem módosíthatja.</p>
+
+  <h2>11. Tulajdon, szerzői jog és domain</h2>
+  <p>11.1. A domaint az Ügyfél nevére kell bejegyezni, és az az első naptól az Ügyfélé.</p>
+  <p>11.2. Az Ügyfél által átadott anyagok (logó, képek, szövegek, adatok) az Ügyfél tulajdonában maradnak. A Szolgáltató ezeket csak a szerződés teljesítéséhez használhatja.</p>
+  <p>11.3. A kivásárlásig a Weboldal dizájnja, forráskódja és a Szolgáltató által írt szövegek a Szolgáltatót illetik. Az Ügyfél a szerződés idejére, területi korlátozás nélkül, nem kizárólagos jogot kap arra, hogy a Weboldalt az interneten a saját tevékenységéhez használja. E jog díját a havidíj tartalmazza.</p>
+  <p>11.4. Kivásárláskor a Szolgáltató az egyedileg elkészített Weboldal szerzői vagyoni jogait átruházza az Ügyfélre minden olyan elemnél, amelynél a szerzői jogról szóló 1999. évi LXXVI. törvény az átruházást megengedi (például szoftver).</p>
+  <p>11.5. A Weboldal többi egyedi elemére (például a dizájnra és a szövegekre) az Ügyfél kivásárláskor kizárólagos, időben, területben és felhasználási módban korlátlan jogot kap. Ez kiterjed a többszörözésre, a nyilvánossághoz közvetítésre és az átdolgozásra, és harmadik személynek is átadható.</p>
+  <p>11.6. A Szolgáltató több ügyfélnél használt saját, általános elemeire és eszközeire az Ügyfél kivásárláskor nem kizárólagos, határozatlan idejű jogot kap a Weboldal működtetéséhez és továbbfejlesztéséhez. A harmadik felek elemeire (például betűtípusok, stockfotók, nyílt forráskódú szoftverek) a saját licencfeltételeik vonatkoznak.</p>
+  <p>11.7. A Szolgáltató a Weboldalt az Ügyfél nevével és logójával referenciaként bemutathatja. Az Ügyfél ezt e-mailben bármikor, indokolás nélkül megtilthatja.</p>
+
+  <h2>12. Adatkiadás és szolgáltatóváltás</h2>
+  <p>12.1. Az Ügyfél a szerződés ideje alatt bármikor, valamint a megszűnést követő 30 napban díjmentesen kérheti a saját adatait, általánosan használt, géppel olvasható formátumban.</p>
+  <p>12.2. A kiadható adatok: az Ügyfél által átadott anyagok, az Ügyfél által feltöltött tartalmak, valamint a Weboldalon keletkezett és a Szolgáltatónál tárolt adatok, például az űrlapon érkezett megkeresések.</p>
+  <p>12.3. Kivásárlás nélkül nem adható ki a Weboldal forráskódja, dizájnja és a Szolgáltató által írt szöveg.</p>
+  <p>12.4. Ha az Ügyfél más szolgáltatóhoz vagy saját tárhelyre vált, a Szolgáltató a váltást a felmondási idő végétől számított legfeljebb 30 napon belül, észszerű közreműködéssel segíti. A váltásért külön díjat nem számít fel. A 9.4. pont szerinti díj és a kivásárlási ár nem váltási díj.</p>
+  <p>12.5. A 12.1. pont szerinti 30 nap elteltével a Szolgáltató az Ügyfél adatait törli, kivéve azokat, amelyeket jogszabály alapján meg kell őriznie.</p>
+
+  <h2>13. Az Ügyfél kötelezettségei</h2>
+  <p>13.1. Az Ügyfél felel azért, hogy az általa átadott anyagok és adatok valósak és jogszerűen felhasználhatók. Ha emiatt harmadik személy igényt érvényesít a Szolgáltatóval szemben, az Ügyfél megtéríti az ebből eredő igazolt kárt.</p>
+  <p>13.2. A Weboldalhoz szükséges jogi szövegek (például az Ügyfél impresszuma, adatkezelési tájékoztatója, saját ÁSZF-je) tartalmáról az Ügyfél gondoskodik. A Szolgáltató ezeket elhelyezi a Weboldalon, de jogi tanácsadást nem nyújt.</p>
+  <p>13.3. A Weboldal nem használható jogsértő tartalom közzétételére. A nyilvánvalóan jogsértő tartalmat a Szolgáltató az Ügyfél egyidejű értesítésével elérhetetlenné teheti.</p>
+  <p>13.4. Az Ügyfél az adatainak változását 8 napon belül e-mailben bejelenti.</p>
+
+  <h2>14. A Szolgáltató felelőssége</h2>
+  <p>14.1. A Szolgáltató a szerződésszegéssel okozott kárért a Polgári Törvénykönyv szerint felel. Nem felel azért a kárért, amelyet az ellenőrzési körén kívül eső, előre nem látható és el nem hárítható körülmény okozott.</p>
+  <p>14.2. A Szolgáltató nem vállalja, hogy a Weboldal meghatározott helyezést ér el a keresőkben vagy AI-válaszokban, illetve meghatározott számú látogatót vagy bevételt hoz.</p>
+  <p>14.3. A Szolgáltató kártérítési felelőssége legfeljebb a káresemény előtti 12 hónapban az Ügyfél által megfizetett nettó díjak összegéig terjed. A Szolgáltató nem felel az elmaradt haszonért és a közvetett kárért.</p>
+  <p>14.4. A 14.3. pont korlátozása nem vonatkozik a szándékosan okozott, valamint az emberi életet, testi épséget vagy egészséget megkárosító szerződésszegésre.</p>
+
+  <h2>15. Adatkezelés</h2>
+  <p>15.1. Az Ügyfél személyes adatait a Szolgáltató a <a href="/adatvedelmi-tajekoztato" class="wrap-anywhere"><span class="link-underline">https://prossmark.hu/adatvedelmi-tajekoztato</span></a> oldalon elérhető tájékoztató szerint kezeli.</p>
+  <p>15.2. A Weboldal látogatóinak személyes adatainál az Ügyfél az adatkezelő, a Szolgáltató pedig az adatfeldolgozó. Erre az ÁSZF melléklete vonatkozik.</p>
+
+  <h2>16. Panasz és jogvita</h2>
+  <p>16.1. Panaszt a {contact.email} címen, a {contact.phone} telefonszámon vagy a Szolgáltató székhelyére küldött levélben lehet tenni.</p>
+  <p>16.2. Az írásbeli panaszra a Szolgáltató 30 napon belül érdemben, írásban válaszol. A panasz elutasítását megindokolja.</p>
+  <p>16.3. A felek a vitáikat elsősorban tárgyalással rendezik. Ennek sikertelensége esetén a polgári perrendtartás szerint illetékes magyar bíróság jár el.</p>
+
+  <h2>17. Az ÁSZF módosítása és záró rendelkezések</h2>
+  <p>17.1. A Szolgáltató az ÁSZF-et jogszabályváltozás, hatósági döntés, biztonsági ok vagy a szolgáltatás műszaki, illetve üzleti feltételeinek változása miatt módosíthatja. Erről, a változás okát megjelölve, legalább 30 nappal a hatálybalépés előtt e-mailben értesíti az Ügyfelet.</p>
+  <p>17.2. Ha a módosítás az Ügyfélre hátrányos, az Ügyfél az értesítéstől számított 30 napon belül díjmentesen felmondhatja a szerződést. A módosítás a hűségidőt, a hűségidő alatti havidíjat és a korai felmondás díját az Ügyfél hátrányára nem változtathatja meg.</p>
+  <p>17.3. A felek a szerződéssel kapcsolatos értesítéseket az egyedi szerződésben megadott e-mail-címekre küldik.</p>
+  <p>17.4. Ha az ÁSZF valamely rendelkezése érvénytelen, a többi rendelkezés érvényes marad.</p>
+  <p>17.5. A szerződésre a magyar jog vonatkozik, különösen:</p>
+  <ul>
+    <li>a Polgári Törvénykönyvről szóló 2013. évi V. törvény;</li>
+    <li>az elektronikus kereskedelmi szolgáltatásokról szóló 2001. évi CVIII. törvény.</li>
+  </ul>
+
+  <h2>Melléklet: Adatfeldolgozási feltételek</h2>
+  <ol>
+    <li><strong>Tárgy és cél.</strong> A Szolgáltató a Weboldal üzemeltetése érdekében, az Ügyfél megbízásából kezel személyes adatokat. Az adatkezelés időtartama a szerződés ideje és a 12.1. pont szerinti 30 nap.</li>
+    <li><strong>Érintettek és adatok.</strong> A Weboldal látogatói és az űrlapot kitöltő személyek; jellemzően név, e-mail-cím, telefonszám, az üzenet tartalma és technikai adatok (például IP-cím). Különleges adat gyűjtéséhez a felek külön írásbeli megállapodása szükséges.</li>
+    <li><strong>Utasítás.</strong> A Szolgáltató az adatokat csak az Ügyfél írásbeli utasításai szerint kezeli. Ilyen utasításnak számít a szerződés és az e-mailben küldött kérés is. Ha a Szolgáltató szerint egy utasítás jogsértő, ezt haladéktalanul jelzi.</li>
+    <li><strong>Titoktartás és biztonság.</strong> Az adatokhoz csak titoktartásra kötelezett személyek férnek hozzá. A Szolgáltató a kockázattal arányos biztonsági intézkedéseket alkalmaz, például titkosított kapcsolatot, hozzáférés-korlátozást és biztonsági mentést.</li>
+    <li><strong>További adatfeldolgozók.</strong> Az Ügyfél általános felhatalmazást ad további adatfeldolgozók igénybevételére. A tárhelyet és a védelmet a Cloudflare, Inc. (USA) biztosítja, az esetleges továbbiakat az egyedi szerződés sorolja fel. Új adatfeldolgozóról a Szolgáltató legalább 15 nappal korábban értesíti az Ügyfelet, aki ez ellen kifogást emelhet. A Szolgáltató a további adatfeldolgozókra ugyanezeket a kötelezettségeket hárítja, és felel a teljesítésükért.</li>
+    <li><strong>Adattovábbítás az EU-n kívülre.</strong> Csak a GDPR V. fejezete szerinti garanciákkal történhet, például megfelelőségi határozat vagy általános szerződési feltételek alapján.</li>
+    <li><strong>Segítségnyújtás.</strong> A Szolgáltató segíti az Ügyfelet az érintettek kérelmeinek megválaszolásában és a GDPR 32–36. cikke szerinti kötelezettségei teljesítésében.</li>
+    <li><strong>Adatvédelmi incidens.</strong> A Szolgáltató az incidensről a tudomásszerzés után indokolatlan késedelem nélkül, legfeljebb 48 órán belül értesíti az Ügyfelet.</li>
+    <li><strong>Ellenőrzés.</strong> A Szolgáltató megadja a megfelelés igazolásához szükséges információkat, és előre egyeztetett időpontban lehetővé teszi az ellenőrzést.</li>
+    <li><strong>Megszűnés.</strong> A szerződés végén a Szolgáltató az adatokat az Ügyfél választása szerint visszaadja vagy törli, kivéve, ha jogszabály a megőrzésüket írja elő.</li>
+  </ol>
 </LegalPage>
