@@ -208,6 +208,39 @@
   }
 }
 
+/* Page transition: the old page fades out, then the new one fades up from below.
+   Native cross-document view transitions; unsupported browsers just switch pages. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    background-color: var(--color-background);
+  }
+
+  ::view-transition-old(root) {
+    animation: 0.15s ease-out both page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both page-in;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+}
+
 /* Google's booking popup. Its own stylesheet is unlayered, hence the !important. */
 @layer components {
   .booking-popup {
