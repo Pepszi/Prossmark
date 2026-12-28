@@ -29,28 +29,30 @@ const stats = [
         <strong class="font-extrabold">Ki áll</strong> a Prossmark mögött?
       </h1>
       <div data-portrait-start class="relative mt-6 aspect-[4/5] w-full max-w-[27.5rem]">
-        <div
-          data-portrait-frame
-          class:list={["absolute top-0 left-0 z-10 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px]", fade]}
-        >
-          <span aria-hidden="true" class={dot}></span>
-          {
-            frames.map((base, index) => (
-              <img
-                src={`${base}-800.webp`}
-                srcset={srcset(base)}
-                sizes={sizes}
-                width="1200"
-                height="1500"
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                fetchpriority={index === 0 ? "high" : "low"}
-                class:list={["absolute inset-0 size-full object-cover", { "opacity-0": index > 0 }]}
-              />
-            ))
-          }
-          <div aria-hidden="true" class={blur}></div>
+        <div data-portrait-track class="pointer-events-none absolute inset-0 z-10">
+          <div
+            data-portrait-frame
+            class:list={["absolute top-0 left-0 aspect-[4/5] w-full origin-top-left overflow-hidden rounded-[4px]", fade]}
+          >
+            <span aria-hidden="true" class={dot}></span>
+            {
+              frames.map((base, index) => (
+                <img
+                  src={`${base}-800.webp`}
+                  srcset={srcset(base)}
+                  sizes={sizes}
+                  width="1200"
+                  height="1500"
+                  alt=""
+                  aria-hidden="true"
+                  loading="eager"
+                  fetchpriority={index === 0 ? "high" : "low"}
+                  class:list={["absolute inset-0 size-full object-cover", { "opacity-0": index > 0 }]}
+                />
+              ))
+            }
+            <div aria-hidden="true" class={blur}></div>
+          </div>
         </div>
       </div>
     </div>

@@ -5,6 +5,7 @@ if (root) {
   const find = (name: string) => root.querySelector<HTMLElement>(`[data-portrait-${name}]`)!;
   const start = find("start");
   const end = find("end");
+  const track = find("track");
   const frame = find("frame");
   const still = find("static");
   const text = find("text");
@@ -15,6 +16,9 @@ if (root) {
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   let shown = 0;
   let pending = 0;
+  // When the slots sit right below each other (phones, tablets) the browser moves the frame with
+  // position: sticky, because a scripted position lags behind touch scrolling and makes it jitter.
+  let sticky = false;
   let path = { x: 0, y: 0, scale: 1, distance: 1 };
 
   const show = (index: number) => {
@@ -36,9 +40,11 @@ if (root) {
     pending = 0;
     if (!motion.matches) return;
     const progress = clamp(window.scrollY / path.distance);
-    const scale = path.scale + (1 - path.scale) * progress;
-    frame.style.transform = `translate(${path.x * progress}px, ${path.y * progress}px) scale(${scale})`;
-    frame.style.borderRadius = `${4 / scale}px`;
+    if (!sticky) {
+      const scale = path.scale + (1 - path.scale) * progress;
+      frame.style.transform = `translate(${path.x * progress}px, ${path.y * progress}px) scale(${scale})`;
+      frame.style.borderRadius = `${4 / scale}px`;
+    }
     show(frameAt(progress));
     root.toggleAttribute("data-portrait-arrived", progress >= 0.75);
     const reveal = clamp((progress - 0.7) / 0.2);
@@ -52,6 +58,7 @@ if (root) {
 
   const measure = () => {
     if (!motion.matches) {
+      track.removeAttribute("style");
       frame.removeAttribute("style");
       text.removeAttribute("style");
       still.removeAttribute("style");
@@ -70,6 +77,17 @@ if (root) {
       scale: from.width / to.width,
       distance: Math.max(centred, window.innerHeight / 2),
     };
+    sticky = Math.abs(path.x) < 1 && Math.abs(path.scale - 1) < 0.01;
+    track.style.height = sticky ? `${path.y + to.height}px` : "";
+    frame.style.position = sticky ? "sticky" : "";
+    frame.style.top = "";
+    if (sticky) {
+      frame.style.transform = "";
+      frame.style.borderRadius = "";
+      // svh stays the same while the mobile address bar hides, so the frame doesn't jump.
+      frame.style.top = `min(50svh - ${to.height / 2}px, ${from.top + window.scrollY}px)`;
+      path.distance = Math.max(to.top + window.scrollY - parseFloat(getComputedStyle(frame).top), 1);
+    }
     render();
   };
 
