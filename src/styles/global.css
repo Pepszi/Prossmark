@@ -181,8 +181,8 @@
   box-decoration-break: clone;
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   &:is(a:hover, a:focus-visible),
-  a:hover &,
-  a:focus-visible & {
+  :is(a, button):hover &,
+  :is(a, button):focus-visible & {
     background-size:
       100% 3px,
       100% 1px;

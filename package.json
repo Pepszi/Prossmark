@@ -19,6 +19,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
+    "posthog-js": "^1.467.13",
     "satteri": "^0.11.7",
     "tailwindcss": "^4.3.5"
   },
