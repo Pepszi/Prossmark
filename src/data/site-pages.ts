@@ -16,7 +16,7 @@ function readPage([file, source]: [string, string]): SitePage {
   return {
     title: props.match(/\btitle="([^"]*)"/)?.[1] ?? path,
     path,
-    indexed: layout !== "LegalPage" && !/\snoindex\b/.test(props),
+    indexed: layout === "LegalPage" ? /\sindexable\b/.test(props) : !/\snoindex\b/.test(props),
   };
 }
 
