@@ -68,7 +68,7 @@ const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6
           <FormField label="Van már weboldalad?" type="text" inputmode="url" name="website" autocomplete="url" placeholder="ha igen, add meg a címét" />
           <FormField class="grow" label="Üzenet" control="textarea" name="message" rows={5} placeholder="Mire lenne szükséged? Milyen funkciók kellenének?" />
           <Checkbox name="privacy" value="Elfogadva" required>
-            Elolvastam és elfogadom az <a href={privacyHref} class="font-semibold text-text"><span class="link-underline">Adatvédelmi tájékoztatót</span></a>.*
+            Elolvastam az <a href={privacyHref} class="font-semibold text-text"><span class="link-underline">Adatvédelmi tájékoztatót</span></a>.*
           </Checkbox>
           <Button type="submit" dot class="mt-2 self-start max-sm:self-stretch">Érdeklődés elküldése</Button>
           <p data-form-error role="alert" hidden class="font-semibold">
