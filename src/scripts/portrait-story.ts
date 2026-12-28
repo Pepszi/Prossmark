@@ -8,6 +8,7 @@ if (root) {
   const track = find("track");
   const frame = find("frame");
   const still = find("static");
+  const header = document.querySelector<HTMLElement>("[data-header]");
   const text = find("text");
   const images = [...frame.querySelectorAll("img")];
   // Must match the media query that hides the static photo and the text in PortraitStory.astro.
@@ -70,12 +71,15 @@ if (root) {
     const to = end.getBoundingClientRect();
     frame.style.width = `${to.width}px`;
     // The trip ends when the target slot is centred on screen, about one screen of scrolling.
+    // On a short screen it ends with the top below the header instead, so the head is never cut off.
+    const clearance = (header?.offsetHeight ?? 0) + 16;
+    const highest = to.top + window.scrollY - clearance;
     const centred = to.top + window.scrollY + to.height / 2 - window.innerHeight / 2;
     path = {
       x: to.left - from.left,
       y: to.top - from.top,
       scale: from.width / to.width,
-      distance: Math.max(centred, window.innerHeight / 2),
+      distance: Math.max(Math.min(Math.max(centred, window.innerHeight / 2), highest), 1),
     };
     sticky = Math.abs(path.x) < 1 && Math.abs(path.scale - 1) < 0.01;
     track.style.height = sticky ? `${path.y + to.height}px` : "";
@@ -85,7 +89,7 @@ if (root) {
       frame.style.transform = "";
       frame.style.borderRadius = "";
       // svh stays the same while the mobile address bar hides, so the frame doesn't jump.
-      frame.style.top = `min(50svh - ${to.height / 2}px, ${from.top + window.scrollY}px)`;
+      frame.style.top = `min(max(${clearance}px, 50svh - ${to.height / 2}px), ${from.top + window.scrollY}px)`;
       path.distance = Math.max(to.top + window.scrollY - parseFloat(getComputedStyle(frame).top), 1);
     }
     render();
