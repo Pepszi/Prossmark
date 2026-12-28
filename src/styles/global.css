@@ -197,6 +197,38 @@
 
 @theme {
   --animate-tab-progress: tab-progress 6s linear;
+  /* Home hero: three examples, 6s each, in an 18s loop. */
+  --animate-hero-second: hero-second 18s ease-in-out 6s infinite;
+  --animate-hero-third: hero-third 18s ease-in-out 12s infinite;
+
+  /* The second is dropped while the third covers it, so the third fades out to the first. */
+  @keyframes hero-second {
+    0% {
+      opacity: 0;
+    }
+    4.444%,
+    37.777% {
+      opacity: 1;
+    }
+    37.778%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-third {
+    0% {
+      opacity: 0;
+    }
+    4.444%,
+    33.333% {
+      opacity: 1;
+    }
+    37.778%,
+    100% {
+      opacity: 0;
+    }
+  }
 
   @keyframes tab-progress {
     from {

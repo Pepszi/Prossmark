@@ -15,6 +15,21 @@ import TextLink from "../components/ui/TextLink.astro";
 import { plans } from "../data/pricing";
 import { organizationSchema, websiteSchema } from "../data/site";
 
+// Stacked in this order: the first stays opaque, the others fade in over it.
+const heroExamples = [
+  { image: "hero-devices", alt: "Kitalált hegyi vendégház weboldala laptopon és telefonon", class: "" },
+  {
+    image: "hero-devices-icecream",
+    alt: "Kitalált fagyizó színes weboldala laptopon és telefonon",
+    class: "opacity-0 animate-hero-second motion-reduce:animate-none",
+  },
+  {
+    image: "hero-devices-gym",
+    alt: "Kitalált edzőterem sötét weboldala laptopon és telefonon",
+    class: "opacity-0 animate-hero-third motion-reduce:animate-none",
+  },
+];
+
 const tabs = [
   {
     id: "dentist",
@@ -86,16 +101,22 @@ const terms = [
             0 Ft indulási díj · 12 hónap hűségidő · rejtett költségek nélkül
           </p>
         </div>
-        <img
-          src="/home/hero-devices-1280.webp"
-          srcset="/home/hero-devices-800.webp 800w, /home/hero-devices-1280.webp 1280w"
-          sizes="(min-width: 80rem) 40rem, 100vw"
-          width="1280"
-          height="834"
-          alt="Kitalált hegyi vendégház weboldala laptopon és telefonon"
-          fetchpriority="high"
-          class="h-auto w-full min-w-0 flex-[999_1_37.5rem]"
-        />
+        <div class="grid w-full min-w-0 flex-[999_1_37.5rem]">
+          {
+            heroExamples.map(({ image, alt, class: fade }, index) => (
+              <img
+                src={`/home/${image}-1280.webp`}
+                srcset={`/home/${image}-800.webp 800w, /home/${image}-1280.webp 1280w`}
+                sizes="(min-width: 80rem) 40rem, 100vw"
+                width="1280"
+                height="834"
+                alt={alt}
+                fetchpriority={index === 0 ? "high" : "low"}
+                class:list={["h-auto w-full [grid-area:1/1]", fade]}
+              />
+            ))
+          }
+        </div>
       </div>
     </section>
 
