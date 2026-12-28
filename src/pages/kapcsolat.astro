@@ -10,9 +10,6 @@ import { plans } from "../data/pricing";
 
 const privacyHref = legalLinks.find(({ label }) => label === "Adatvédelmi tájékoztató")?.href ?? "#";
 
-// FormSubmit needs an absolute address to send the visitor back to.
-const thankYouUrl = new URL("/koszonjuk", Astro.site).href;
-
 const bookingUrl =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2R9d0ie-RzuQElI7hOvOUMluqmejVPd0BCHu5-V4jDevTJRgIAy0aGOmG69IKA2ihBLUS5kY3u?gv=true&hl=hu";
 
@@ -47,35 +44,37 @@ const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6
     <section class="border-b border-border pb-22">
       <div class="container-page grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 max-lg:grid-cols-1">
         <form
-          action={`https://formsubmit.co/${contact.email}`}
+          action="/api/contact"
           method="POST"
+          data-contact-form
           class="flex min-w-0 flex-col gap-6 rounded-[4px] border border-border-strong p-10 max-sm:p-6"
         >
-          <input type="hidden" name="_subject" value="Új érdeklődés a prossmark.hu oldalról" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value={thankYouUrl} />
           <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
           <h2 class="heading-card mb-2 text-[1.625rem]">Érdeklődés küldése</h2>
           <div class={row}>
-            <FormField label="Név" type="text" name="Név" autocomplete="name" required />
-            <FormField label="Cégnév" type="text" name="Cégnév" autocomplete="organization" />
+            <FormField label="Név" type="text" name="name" autocomplete="name" required />
+            <FormField label="Cégnév" type="text" name="company" autocomplete="organization" />
             <FormField label="E-mail cím" type="email" name="email" autocomplete="email" required />
-            <FormField label="Telefonszám" type="tel" name="Telefonszám" autocomplete="tel" />
+            <FormField label="Telefonszám" type="tel" name="phone" autocomplete="tel" />
           </div>
           <div class={row}>
-            <FormField label="Mivel foglalkozik a céged?" type="text" name="Tevékenység" placeholder="pl. fogorvosi rendelő, étterem" required />
-            <FormField label="Melyik csomag érdekel?" control="select" name="Csomag">
+            <FormField label="Mivel foglalkozik a céged?" type="text" name="business" placeholder="pl. fogorvosi rendelő, étterem" required />
+            <FormField label="Melyik csomag érdekel?" control="select" name="plan">
               <option class="bg-background">Még nem tudom</option>
               {plans.map((plan) => <option class="bg-background">{`${plan.name} – ${plan.price} / hó + ÁFA`}</option>)}
             </FormField>
           </div>
-          <FormField label="Van már weboldalad?" type="text" inputmode="url" name="Weboldal" autocomplete="url" placeholder="ha igen, add meg a címét" />
-          <FormField class="grow" label="Üzenet" control="textarea" name="Üzenet" rows={5} placeholder="Mire lenne szükséged? Milyen funkciók kellenének?" />
-          <Checkbox name="Adatvédelmi tájékoztató" value="Elfogadva" required>
+          <FormField label="Van már weboldalad?" type="text" inputmode="url" name="website" autocomplete="url" placeholder="ha igen, add meg a címét" />
+          <FormField class="grow" label="Üzenet" control="textarea" name="message" rows={5} placeholder="Mire lenne szükséged? Milyen funkciók kellenének?" />
+          <Checkbox name="privacy" value="Elfogadva" required>
             Elolvastam és elfogadom az <a href={privacyHref} class="font-semibold text-text"><span class="link-underline">Adatvédelmi tájékoztatót</span></a>.*
           </Checkbox>
           <Button type="submit" dot class="mt-2 self-start max-sm:self-stretch">Érdeklődés elküldése</Button>
+          <p data-form-error role="alert" hidden class="font-semibold">
+            Az üzenetedet most nem sikerült elküldeni. Próbáld újra, vagy írj nekünk a{" "}
+            <a href={`mailto:${contact.email}`}><span class="link-underline">{contact.email}</span></a> címre.
+          </p>
         </form>
 
         <aside class="flex min-w-0 flex-col gap-8">
@@ -110,6 +109,11 @@ const row = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-6
     <Faq />
   </main>
 </Base>
+
+<script>
+  // Sends the contact form without leaving the page.
+  import "../scripts/contact-form";
+</script>
 
 <script>
   // Opens the Google booking popup from the "Foglalj időpontot" button.
