@@ -92,7 +92,9 @@ import { contact } from "../data/navigation";
   <p>
     A süti egy kis fájl, amelyet a webhely a böngésződben tárol. A látogatottság méréséhez és a képernyőfelvételekhez
     a PostHog szolgáltatását használjuk, amely legfeljebb 1 évig tárol azonosítót a böngésződben. Ez csak akkor történik meg, ha hozzájárulsz. A
-    választásodat is megjegyezzük, hogy ne kelljen minden látogatáskor megkérdeznünk.
+    választásodat is megjegyezzük, hogy ne kelljen minden látogatáskor megkérdeznünk. A sütisávot a CookieYes
+    szolgáltatása jeleníti meg: a böngésződ az oldal megnyitásakor kapcsolatba lép a szervereivel, ezért megkapja az
+    IP-címedet és a böngésződ adatait, és naplózza a választásodat, hogy igazolni tudjuk a hozzájárulásodat.
   </p>
   <p>
     A hozzájárulásodat bármikor visszavonhatod a lábléc „Sütibeállítások” linkjén. Az oldal hozzájárulás nélkül is
@@ -115,6 +117,7 @@ import { contact } from "../data/navigation";
   </p>
   <ul>
     <li><strong>Cloudflare, Inc. (USA):</strong> a webhely tárhelye és védelme, valamint a kapcsolati űrlap továbbítása a ClickUpba.</li>
+    <li><strong>CookieYes Limited (Egyesült Királyság):</strong> a sütisáv megjelenítése és a hozzájárulások naplózása.</li>
     <li><strong>Google Cloud EMEA Limited (Írország):</strong> a levelezésünk, az időpontfoglalás és az online megbeszélések (Google Workspace).</li>
     <li><strong>Mango Technologies, Inc. (USA):</strong> az érdeklődések és a feladatok nyilvántartása (ClickUp).</li>
     <li><strong>PostHog, Inc. (USA):</strong> a látogatottság mérése és a képernyőfelvételek, németországi szervereken.</li>
