@@ -1,6 +1,15 @@
 // Reference projects; featured ones also appear in the references section of other pages.
 export const projects = [
   {
+    name: "BI-EM Beauty",
+    description:
+      "Kozmetika, sminktetoválás és műköröm: a szalon szolgáltatásai egy helyen. Az árlistát a szalon maga szerkeszti.",
+    image: "/global/projects/bi-em-beauty",
+    imageAlt: "A BI-EM Beauty weboldalának képernyőképe",
+    href: "https://biembeauty.hu/",
+    featured: true,
+  },
+  {
     name: "Luminosa Film",
     description:
       "Dokumentumfilmekkel, oral history- és promóciós filmekkel foglalkozó stúdió. Az ügyfél maga frissíti a filmjeit.",
@@ -10,21 +19,20 @@ export const projects = [
     featured: true,
   },
   {
-    name: "Paprika Advertising",
+    name: "elero",
     description:
-      "Francia–magyar ügynökség, amely üzleten belüli reklámeszközökre szakosodott.",
-    image: "/references/paprika-advertising",
-    imageAlt: "A Paprika Advertising weboldalának képernyőképe",
-    href: "https://paprika-advertising.com/",
+      "Német árnyékolómotorok és vezérlések magyar weboldala, termékekkel, referenciákkal és videókkal.",
+    image: "/references/elero",
+    imageAlt: "Az elero weboldalának képernyőképe",
+    href: "https://elero-motor.hu/",
   },
   {
-    name: "BI-EM Beauty",
+    name: "Gaston Studio",
     description:
-      "Kozmetika, sminktetoválás és műköröm: a szalon szolgáltatásai egy helyen. Az árlistát a szalon maga szerkeszti.",
-    image: "/global/projects/bi-em-beauty",
-    imageAlt: "A BI-EM Beauty weboldalának képernyőképe",
-    href: "https://biembeauty.hu/",
-    featured: true,
+      "Hang-utómunkával foglalkozó stúdió, egyedi animációkkal és interakciókkal.",
+    image: "/references/gaston-studio",
+    imageAlt: "A Gaston Studio weboldalának képernyőképe",
+    href: "https://gaston.hu/",
   },
   {
     name: "Labocorp Group",
@@ -35,12 +43,12 @@ export const projects = [
     href: "https://www.labocorpgroup.com/",
   },
   {
-    name: "Absolvo",
+    name: "Paprika Advertising",
     description:
-      "Technológiai cégek felvásárlására és növekedési tőkebevonására szakosodott tanácsadó Közép-Kelet-Európában.",
-    image: "/references/absolvo",
-    imageAlt: "Az Absolvo weboldalának képernyőképe",
-    href: "https://www.absolvo.eu/",
+      "Francia–magyar ügynökség, amely üzleten belüli reklámeszközökre szakosodott.",
+    image: "/references/paprika-advertising",
+    imageAlt: "A Paprika Advertising weboldalának képernyőképe",
+    href: "https://paprika-advertising.com/",
   },
   {
     name: "Axoflow",
@@ -51,11 +59,11 @@ export const projects = [
     href: "https://axoflow.com/",
   },
   {
-    name: "Gaston Studio",
+    name: "Absolvo",
     description:
-      "Hang-utómunkával foglalkozó stúdió, egyedi animációkkal és interakciókkal.",
-    image: "/references/gaston-studio",
-    imageAlt: "A Gaston Studio weboldalának képernyőképe",
-    href: "https://gaston.hu/",
+      "Technológiai cégek felvásárlására és növekedési tőkebevonására szakosodott tanácsadó Közép-Kelet-Európában.",
+    image: "/references/absolvo",
+    imageAlt: "Az Absolvo weboldalának képernyőképe",
+    href: "https://www.absolvo.eu/",
   },
 ];
