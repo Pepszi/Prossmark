@@ -27,6 +27,8 @@ const articles = defineCollection({
         toc: z.array(z.object({ label: z.string(), heading: z.string() })).optional(),
         faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
         related: z.array(reference("articles")).optional(),
+        /** 1200x630 preview for shared links, from public/knowledge-base; the site default is used when missing. */
+        shareImage: z.string().startsWith("/").optional(),
         cover: image().optional(),
         coverAlt: z.string().optional(),
         /** Not written yet: listed on the knowledge base, but it gets no page. */

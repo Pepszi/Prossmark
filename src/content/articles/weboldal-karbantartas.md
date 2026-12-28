@@ -8,6 +8,7 @@ heading:
   rest: "mit tartalmaz és mennyibe kerül havonta?"
 order: 6
 publishDate: 2026-12-28
+shareImage: "/knowledge-base/weboldal-karbantartas-share.png"
 summary: "A karbantartás a frissítéseket, a mentéseket, a biztonságot és a hibajavítást jelenti. Alap szinten a piacon nagyjából havi 10 000–20 000 Ft, több szolgáltatással drágább."
 faq:
   - question: "Mit tartalmaz a weboldal karbantartás?"

@@ -4,7 +4,7 @@ export const projects = [
     name: "Luminosa Film",
     description:
       "Dokumentumfilmekkel, oral history- és promóciós filmekkel foglalkozó stúdió. Az ügyfél maga frissíti a filmjeit.",
-    image: "/global/projects/luminosa-film.jpg",
+    image: "/global/projects/luminosa-film",
     imageAlt: "A Luminosa Film weboldalának képernyőképe",
     href: "https://www.luminosafilm.hu/",
     featured: true,
@@ -13,7 +13,7 @@ export const projects = [
     name: "Paprika Advertising",
     description:
       "Francia–magyar ügynökség, amely üzleten belüli reklámeszközökre szakosodott.",
-    image: "/references/paprika-advertising.jpg",
+    image: "/references/paprika-advertising",
     imageAlt: "A Paprika Advertising weboldalának képernyőképe",
     href: "https://paprika-advertising.com/",
   },
@@ -21,7 +21,7 @@ export const projects = [
     name: "BI-EM Beauty",
     description:
       "Kozmetika, sminktetoválás és műköröm: a szalon szolgáltatásai egy helyen. Az árlistát a szalon maga szerkeszti.",
-    image: "/global/projects/bi-em-beauty.jpg",
+    image: "/global/projects/bi-em-beauty",
     imageAlt: "A BI-EM Beauty weboldalának képernyőképe",
     href: "https://biembeauty.hu/",
     featured: true,
@@ -30,7 +30,7 @@ export const projects = [
     name: "Labocorp Group",
     description:
       "Ingatlanfejlesztéssel, energetikával és tanácsadással foglalkozó befektetési csoport, teljes Webflow-fejlesztéssel.",
-    image: "/references/labocorp-group.jpg",
+    image: "/references/labocorp-group",
     imageAlt: "A Labocorp Group weboldalának képernyőképe",
     href: "https://www.labocorpgroup.com/",
   },
@@ -38,7 +38,7 @@ export const projects = [
     name: "Absolvo",
     description:
       "Technológiai cégek felvásárlására és növekedési tőkebevonására szakosodott tanácsadó Közép-Kelet-Európában.",
-    image: "/references/absolvo.jpg",
+    image: "/references/absolvo",
     imageAlt: "Az Absolvo weboldalának képernyőképe",
     href: "https://www.absolvo.eu/",
   },
@@ -46,7 +46,7 @@ export const projects = [
     name: "Axoflow",
     description:
       "Nemzetközi biztonsági szoftvercég weboldala, amelyet a csapat maga bővít.",
-    image: "/references/axoflow.jpg",
+    image: "/references/axoflow",
     imageAlt: "Az Axoflow weboldalának képernyőképe",
     href: "https://axoflow.com/",
   },
@@ -54,7 +54,7 @@ export const projects = [
     name: "Gaston Studio",
     description:
       "Hang-utómunkával foglalkozó stúdió, egyedi animációkkal és interakciókkal.",
-    image: "/references/gaston-studio.jpg",
+    image: "/references/gaston-studio",
     imageAlt: "A Gaston Studio weboldalának képernyőképe",
     href: "https://gaston.hu/",
   },

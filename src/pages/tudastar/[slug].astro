@@ -3,9 +3,11 @@ import type { GetStaticPaths } from "astro";
 import { render, type CollectionEntry } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import FaqSchema from "../../components/seo/FaqSchema.astro";
+import JsonLd from "../../components/seo/JsonLd.astro";
 import Button from "../../components/ui/Button.astro";
 import Eyebrow from "../../components/ui/Eyebrow.astro";
 import { articleHref, getArticles } from "../../data/articles";
+import { absoluteUrl, defaultShareImage, organizationReference } from "../../data/site";
 
 export const getStaticPaths = (async () => {
   const articles = await getArticles();
@@ -20,7 +22,7 @@ interface Props {
 }
 
 const { article, articles } = Astro.props;
-const { title, description, seoTitle, metaDescription, heading, summary, faq, toc, related, publishDate, updatedDate } = article.data;
+const { title, description, seoTitle, metaDescription, heading, summary, faq, toc, related, publishDate, updatedDate, shareImage } = article.data;
 const { Content, headings } = await render(article);
 
 const sections = toc
@@ -43,10 +45,27 @@ const others = related
 
 const date = updatedDate ?? publishDate;
 const formattedDate = date.toLocaleDateString("hu-HU", { dateStyle: "long", timeZone: "UTC" });
+const fullHeading = heading ? `${heading.lead} ${heading.rest}` : title;
+const image = shareImage ? { src: shareImage, alt: fullHeading } : defaultShareImage;
+const published = publishDate.toISOString();
+const modified = date.toISOString();
+
+const articleSchema = {
+  "@type": "BlogPosting",
+  headline: fullHeading,
+  description: metaDescription ?? description,
+  image: absoluteUrl(image.src),
+  datePublished: published,
+  dateModified: modified,
+  inLanguage: "hu",
+  mainEntityOfPage: absoluteUrl(articleHref(article)),
+  author: organizationReference,
+  publisher: organizationReference,
+};
 const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
 ---
 
-<Base title={seoTitle ?? title} description={metaDescription ?? description}>
+<Base title={seoTitle ?? title} description={metaDescription ?? description} shareImage={image} article={{ published, modified }}>
   <main class="border-b border-border">
     <div class="container-page flex flex-col gap-14 pt-16 pb-22">
       <div class="flex flex-col gap-6">
@@ -127,6 +146,7 @@ const sideLink = "block border-t border-border py-3 text-[1rem] leading-6";
       </div>
     </div>
   </main>
+  <JsonLd schema={articleSchema} />
   {faq.length > 0 && <FaqSchema items={faq} />}
 </Base>
 

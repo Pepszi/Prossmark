@@ -8,6 +8,7 @@ heading:
   rest: "Árak és rejtett költségek"
 order: 2
 publishDate: 2026-12-28
+shareImage: "/knowledge-base/mennyibe-kerul-egy-weboldal-share.png"
 summary: "Egy többoldalas céges weboldal elkészítése a piacon jellemzően 250 000–800 000 Ft. Erre jön a domain, a tárhely és a karbantartás, ami évente nagyjából 135 000–280 000 Ft. Havidíjas modellben az elkészítés és a karbantartás egy díjban van."
 faq:
   - question: "Mennyibe kerül a weboldal készítése?"

@@ -4,6 +4,7 @@ import TextLink from "./TextLink.astro";
 interface Props {
   name: string;
   description: string;
+  /** Path without the size and extension; expects -800.webp and -1280.webp files. */
   image: string;
   imageAlt: string;
   href: string;
@@ -16,7 +17,9 @@ const { name, description, image, imageAlt, href, headingLevel: Heading = "h3" }
 
 <article class="flex flex-col items-start gap-3">
   <img
-    src={image}
+    src={`${image}-1280.webp`}
+    srcset={`${image}-800.webp 800w, ${image}-1280.webp 1280w`}
+    sizes="(min-width: 80rem) 37rem, 100vw"
     alt={imageAlt}
     width="1280"
     height="800"

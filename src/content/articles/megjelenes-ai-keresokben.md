@@ -8,6 +8,7 @@ heading:
   rest: "a ChatGPT-ben és a Google AI-ban?"
 order: 5
 publishDate: 2026-12-28
+shareImage: "/knowledge-base/megjelenes-ai-keresokben-share.png"
 summary: "Az AI-keresők a weben elérhető weboldalakból dolgoznak. Engedd be a keresőrobotjaikat, legyen az oldalad indexelhető, és írj érthető, pontos tartalmat. A megjelenést viszont senki nem tudja garantálni."
 faq:
   - question: "Garantálható az AI-megjelenés?"

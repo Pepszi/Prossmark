@@ -1,9 +1,10 @@
 ---
 import { mainLinks } from "../../data/navigation";
+import { publicPath } from "../../data/site";
 import Button from "../ui/Button.astro";
 import Logo from "./Logo.astro";
 
-const current = Astro.url.pathname.replace(/\/$/, "");
+const current = publicPath(Astro.url.pathname);
 const bar = "absolute left-2.5 h-0.5 w-6 rounded-full bg-text transition duration-300 motion-reduce:transition-none";
 ---
 

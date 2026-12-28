@@ -2,6 +2,13 @@
 import { faqItems } from "../../data/faq";
 import FaqSchema from "../seo/FaqSchema.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
+
+interface Props {
+  /** Adds the FAQ structured data. Only one page should have it, as the questions repeat. */
+  schema?: boolean;
+}
+
+const { schema = false } = Astro.props;
 ---
 
 <section class="py-22">
@@ -29,7 +36,7 @@ import SectionHeading from "../ui/SectionHeading.astro";
   </div>
 </section>
 
-<FaqSchema items={faqItems} />
+{schema && <FaqSchema items={faqItems} />}
 
 <style>
   /* Animate the answer's height and opacity. Browsers without this support open it instantly. */

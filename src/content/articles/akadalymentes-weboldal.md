@@ -8,6 +8,7 @@ heading:
   rest: "kit kötelez a törvény, és mit érdemes tenni?"
 order: 3
 publishDate: 2026-12-28
+shareImage: "/knowledge-base/akadalymentes-weboldal-share.png"
 summary: "A 2022. évi XVII. törvény 2025. június 28. óta meghatározott, fogyasztóknak nyújtott szolgáltatásokra ír elő akadálymentességet, például az online vásárlásra. A szolgáltatást nyújtó mikrovállalkozások mentesülnek. Akadálymentesíteni viszont kötelezettség nélkül is megéri."
 faq:
   - question: "Kötelező a kisvállalkozásomnak?"

@@ -10,6 +10,8 @@ import isIndexable from "./src/plugins/is-indexable";
 
 export default defineConfig({
   site: "https://prossmark.hu",
+  trailingSlash: "never",
+  build: { format: "file" },
   markdown: { processor: satteri({ hastPlugins: [headingIds, externalLinks] }) },
   integrations: [mdx(), sitemap({ filter: isIndexable })],
   vite: { plugins: [tailwindcss()] },

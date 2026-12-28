@@ -8,6 +8,7 @@ heading:
   rest: "mit mér a PageSpeed, és mit javíts először?"
 order: 4
 publishDate: 2026-12-28
+shareImage: "/knowledge-base/weboldal-sebesseg-teszt-share.png"
 summary: "A PageSpeed Insights ingyen megmutatja, milyen gyors az oldalad. A 90 feletti pontszám számít jónak, de a valódi látogatóktól származó Core Web Vitals adatok fontosabbak, mint maga a pontszám."
 faq:
   - question: "Hogyan mérjem a weboldalam sebességét?"
