@@ -1,11 +1,147 @@
 ---
 import LegalPage from "../layouts/LegalPage.astro";
+import { contact } from "../data/navigation";
 ---
 
 <LegalPage title="Adatvédelmi tájékoztató">
-  <p>Ez egyelőre helykitöltő szöveg, a végleges tartalom hamarosan felkerül az oldalra.</p>
-  <h2>Az adatkezelő</h2>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec sed odio dui.</p>
-  <h2>A kezelt adatok</h2>
-  <p>Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur.</p>
+  <p>Hatályos: 2026. december 28-tól</p>
+  <p>
+    Ebben a tájékoztatóban leírjuk, milyen személyes adatokat kezelünk, amikor a prossmark.hu oldalt használod vagy
+    kapcsolatba lépsz velünk, mire használjuk ezeket, meddig őrizzük őket, és milyen jogaid vannak. Az adatokat az
+    Európai Unió általános adatvédelmi rendelete (GDPR) és a magyar jogszabályok szerint kezeljük.
+  </p>
+
+  <h2>1. Az adatkezelő</h2>
+  <p>A Prossmark a PRO-SS Kft. márkája, az adataid kezeléséért ez a cég felel.</p>
+  <ul>
+    <li><strong>Cégnév:</strong> PRO-SS Kft.</li>
+    <li><strong>Székhely:</strong> 2310 Szigetszentmiklós, Árpád utca 40.</li>
+    <li><strong>Adószám:</strong> 12938689-2-13</li>
+    <li><strong>Cégjegyzékszám:</strong> 13-09-129554</li>
+    <li><strong>E-mail:</strong> <a href={`mailto:${contact.email}`}><span class="link-underline">{contact.email}</span></a></li>
+    <li><strong>Telefon:</strong> <a href={contact.phoneHref}><span class="link-underline">{contact.phone}</span></a></li>
+  </ul>
+  <p>Adatvédelmi tisztviselőt nem jelöltünk ki. Adatvédelmi kérdéssel a fenti elérhetőségeken fordulhatsz hozzánk.</p>
+
+  <h2>2. Milyen adatokat kezelünk, és miért?</h2>
+  <h3>Ha érdeklődsz nálunk</h3>
+  <ul>
+    <li>
+      <strong>Adatok:</strong> az űrlapon a neved, az e-mail-címed és a céged tevékenysége kötelező. Megadhatod a
+      cégnevedet, a telefonszámodat, a weboldalad címét, a választott csomagot és az üzenetedet is. Ha e-mailben vagy
+      telefonon keresel minket, azokat az adatokat kezeljük, amelyeket ott megosztasz velünk.
+    </li>
+    <li><strong>Cél:</strong> válaszolunk neked, egyeztetünk, és ajánlatot adunk.</li>
+    <li>
+      <strong>Jogalap:</strong> a szerződéskötést megelőző, a te kérésedre tett lépések (GDPR 6. cikk (1) bekezdés b)
+      pont). Ha egy cég nevében írsz, a jogos érdekünk az, hogy a cég kapcsolattartójával egyeztessünk (f) pont).
+    </li>
+    <li><strong>Megőrzés:</strong> ha nem kötünk szerződést, az utolsó üzenetváltás után 1 évvel töröljük az adatokat.</li>
+  </ul>
+  <p>A kötelező adatok nélkül az űrlapot nem tudod elküldeni, de e-mailben és telefonon ilyenkor is elérsz minket.</p>
+
+  <h3>Ha az ügyfelünk leszel</h3>
+  <ul>
+    <li><strong>Adatok:</strong> kapcsolattartási, szerződési és számlázási adatok.</li>
+    <li><strong>Cél:</strong> a szerződés teljesítése, a kapcsolattartás és a számlázás.</li>
+    <li>
+      <strong>Jogalap:</strong> a szerződés teljesítése (b) pont), a számlázásnál jogi kötelezettség (c) pont), cégek
+      kapcsolattartóinál pedig a jogos érdekünk (f) pont).
+    </li>
+    <li>
+      <strong>Megőrzés:</strong> a szerződéshez kapcsolódó adatokat a szerződés megszűnése után 5 évig, az igények
+      általános elévüléséig őrizzük. A számlákat és a számviteli bizonylatokat a törvény szerint 8 évig kell megőriznünk.
+    </li>
+  </ul>
+
+  <h3>Ha megnézed a webhelyet</h3>
+  <ul>
+    <li>
+      <strong>Technikai adatok:</strong> a tárhelyszolgáltatónk kezeli az IP-címedet, a böngésződ adatait és a
+      látogatás időpontját. Ezek nélkül az oldal nem tud betölteni, és nem tudjuk megvédeni a támadásoktól. A jogalap a
+      biztonságos működéshez fűződő jogos érdekünk (f) pont). Az adatokat csak az ehhez szükséges rövid ideig kezeljük.
+    </li>
+    <li>
+      <strong>Látogatottsági adatok:</strong> ha hozzájárulsz, mérjük, mely oldalakat nézed meg, mire kattintasz,
+      honnan érkeztél, és milyen eszközt használsz. Ebből látjuk, mit érdemes javítanunk. A jogalap a hozzájárulásod
+      (a) pont), az adatokat legfeljebb 1 évig őrizzük.
+    </li>
+  </ul>
+
+  <h2>3. Sütik</h2>
+  <p>
+    A süti egy kis fájl, amelyet a webhely a böngésződben tárol. A látogatottság méréséhez a PostHog szolgáltatását
+    használjuk, amely legfeljebb 1 évig tárol azonosítót a böngésződben. Ez csak akkor történik meg, ha hozzájárulsz. A
+    választásodat is megjegyezzük, hogy ne kelljen minden látogatáskor megkérdeznünk.
+  </p>
+  <p>
+    A hozzájárulásodat bármikor visszavonhatod a lábléc „Sütibeállítások” linkjén. Az oldal hozzájárulás nélkül is
+    teljesen használható. Hirdetési sütiket nem használunk.
+  </p>
+
+  <h2>4. Kik férnek hozzá az adataidhoz?</h2>
+  <p>
+    Az adataidat nem adjuk el. A munkatársainkon kívül csak azok a szolgáltatók férnek hozzájuk, akik a működésünkhöz
+    szükségesek:
+  </p>
+  <ul>
+    <li><strong>Cloudflare, Inc. (USA):</strong> a webhely tárhelye és védelme.</li>
+    <li>
+      <strong>FormSubmit (Devro LABS):</strong> a kapcsolati űrlap továbbítása e-mailben. A beküldött adatokat 30 napig
+      tárolja, és a robotok kiszűrésére a Google reCAPTCHA szolgáltatását használhatja.
+    </li>
+    <li><strong>Google Cloud EMEA Limited (Írország):</strong> a levelezésünk (Google Workspace).</li>
+    <li><strong>Mango Technologies, Inc. (USA):</strong> az érdeklődések és a feladatok nyilvántartása (ClickUp).</li>
+    <li><strong>PostHog, Inc. (USA):</strong> a látogatottság mérése, németországi szervereken.</li>
+  </ul>
+  <p>Az adataidat ezen kívül a könyvelőnk és a hatóságok kaphatják meg, ha a számlázáshoz szükséges, vagy ha jogszabály kötelez rá.</p>
+  <p>
+    Egyes szolgáltatók az Európai Gazdasági Térségen kívül, például az Egyesült Államokban is kezelhetnek adatokat. A
+    Cloudflare, a Google és a ClickUp szerződése erre az Európai Bizottság által jóváhagyott általános szerződési
+    feltételeket tartalmazza. Ha az adataidat nem szeretnéd a FormSubmiton keresztül elküldeni, írj nekünk közvetlenül
+    e-mailt.
+  </p>
+
+  <h2>5. Hogyan védjük az adataidat?</h2>
+  <p>
+    A webhely titkosított kapcsolaton (HTTPS) működik. Az adatokhoz csak azok a munkatársaink férnek hozzá, akiknek a
+    munkájukhoz szükségük van rájuk. Automatizált döntéshozatalt és profilalkotást nem végzünk.
+  </p>
+
+  <h2>6. Milyen jogaid vannak?</h2>
+  <ul>
+    <li><strong>Hozzáférés:</strong> megkérdezheted, milyen adatokat kezelünk rólad, és másolatot kérhetsz róluk.</li>
+    <li><strong>Helyesbítés:</strong> kérheted a hibás vagy hiányos adatok javítását.</li>
+    <li><strong>Törlés:</strong> kérheted az adataid törlését, ha jogszabály nem kötelez minket a megőrzésükre.</li>
+    <li><strong>Korlátozás:</strong> bizonyos esetekben kérheted, hogy az adataidat csak tároljuk, de ne használjuk.</li>
+    <li><strong>Adathordozhatóság:</strong> a szerződés vagy hozzájárulás alapján kezelt adataidat géppel olvasható formában is elkérheted.</li>
+    <li><strong>Tiltakozás:</strong> tiltakozhatsz a jogos érdeken alapuló adatkezelés ellen.</li>
+    <li><strong>Visszavonás:</strong> a hozzájárulásodat bármikor visszavonhatod. Ez a korábbi adatkezelés jogszerűségét nem érinti.</li>
+  </ul>
+  <p>
+    A kérésedet a <a href={`mailto:${contact.email}`}><span class="link-underline">{contact.email}</span></a> címre
+    küldd. Legkésőbb 1 hónapon belül válaszolunk. Összetett kérésnél ez további 2 hónappal meghosszabbodhat, erről
+    előre szólunk.
+  </p>
+
+  <h2>7. Hová fordulhatsz panasszal?</h2>
+  <p>
+    Ha úgy látod, hogy nem jól kezeljük az adataidat, először írj nekünk, hogy gyorsan megoldhassuk. Panaszt tehetsz a
+    felügyeleti hatóságnál is:
+  </p>
+  <ul>
+    <li><strong>Név:</strong> Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)</li>
+    <li><strong>Cím:</strong> 1055 Budapest, Falk Miksa utca 9–11.</li>
+    <li><strong>Levelezési cím:</strong> 1363 Budapest, Pf. 9.</li>
+    <li><strong>Telefon:</strong> <a href="tel:+3613911400"><span class="link-underline">+36 1 391 1400</span></a></li>
+    <li><strong>E-mail:</strong> <a href="mailto:ugyfelszolgalat@naih.hu"><span class="link-underline">ugyfelszolgalat@naih.hu</span></a></li>
+    <li><strong>Webhely:</strong> <a href="https://www.naih.hu/"><span class="link-underline">naih.hu</span></a></li>
+  </ul>
+  <p>Bírósághoz is fordulhatsz. A pert a lakóhelyed vagy a tartózkodási helyed szerinti törvényszéken is megindíthatod.</p>
+
+  <h2>8. A tájékoztató módosítása</h2>
+  <p>
+    Ha változik az adatkezelésünk vagy a szolgáltatóink köre, frissítjük ezt az oldalt. A hatályos változatot és a
+    dátumát mindig itt találod.
+  </p>
 </LegalPage>

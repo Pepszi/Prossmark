@@ -18,7 +18,7 @@ export const footerLinks: NavLink[] = [
   { label: "Kapcsolat", href: "/kapcsolat" },
 ];
 
-// The legal pages are not designed yet and hold placeholder text for now.
+// The legal pages are not designed yet. The ÁSZF still holds placeholder text.
 export const legalLinks: NavLink[] = [
   { label: "ÁSZF", href: "/aszf" },
   { label: "Adatvédelmi tájékoztató", href: "/adatvedelmi-tajekoztato" },

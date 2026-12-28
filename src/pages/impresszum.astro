@@ -1,11 +1,36 @@
 ---
 import LegalPage from "../layouts/LegalPage.astro";
+import { contact } from "../data/navigation";
 ---
 
 <LegalPage title="Impresszum">
-  <p>Ez egyelőre helykitöltő szöveg, a végleges tartalom hamarosan felkerül az oldalra.</p>
+  <p>A prossmark.hu webhelyet a PRO-SS Kft. üzemelteti. A Prossmark a cég márkája.</p>
+
   <h2>Üzemeltető</h2>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec sed odio dui.</p>
+  <ul>
+    <li><strong>Cégnév:</strong> PRO-SS Kft.</li>
+    <li><strong>Székhely:</strong> 2310 Szigetszentmiklós, Árpád utca 40.</li>
+    <li><strong>Adószám:</strong> 12938689-2-13</li>
+    <li><strong>Cégjegyzékszám:</strong> 13-09-129554</li>
+    <li><strong>Nyilvántartó bíróság:</strong> Budapest Környéki Törvényszék Cégbírósága</li>
+  </ul>
+
   <h2>Elérhetőség</h2>
-  <p>Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Aenean lacinia bibendum nulla sed consectetur.</p>
+  <ul>
+    <li><strong>E-mail:</strong> <a href={`mailto:${contact.email}`}><span class="link-underline">{contact.email}</span></a></li>
+    <li><strong>Telefon:</strong> <a href={contact.phoneHref}><span class="link-underline">{contact.phone}</span></a></li>
+  </ul>
+
+  <h2>Tárhelyszolgáltató</h2>
+  <ul>
+    <li><strong>Cégnév:</strong> Cloudflare, Inc.</li>
+    <li><strong>Cím:</strong> 101 Townsend St., San Francisco, CA 94107, USA</li>
+    <li><strong>E-mail:</strong> <a href="mailto:privacyquestions@cloudflare.com"><span class="link-underline">privacyquestions@cloudflare.com</span></a></li>
+    <li><strong>Webhely:</strong> <a href="https://www.cloudflare.com/"><span class="link-underline">cloudflare.com</span></a></li>
+  </ul>
+
+  <h2>Adatvédelem</h2>
+  <p>
+    A személyes adatok kezeléséről az <a href="/adatvedelmi-tajekoztato"><span class="link-underline">adatvédelmi tájékoztatóban</span></a> olvashatsz.
+  </p>
 </LegalPage>
