@@ -15,7 +15,8 @@ export async function startAnalytics() {
   // Consent may have been withdrawn, or a second call may have finished, during the import.
   if (!allowed || client) return;
   client = posthog.init(projectKey, {
-    api_host: "https://eu.i.posthog.com",
+    // Managed reverse proxy; ui_host keeps links pointing back to PostHog.
+    api_host: "https://p.prossmark.hu",
     ui_host: "https://eu.posthog.com",
     defaults: "2026-08-30",
     person_profiles: "identified_only",
